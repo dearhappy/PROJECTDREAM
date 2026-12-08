@@ -1,0 +1,52 @@
+name: Build Enterprise ERP Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+    inputs:
+      erp_web_url:
+        description: 'Vercel ERP Web App URL to embed in APK'
+        required: false
+        default: ''
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: android
+        env:
+          INPUT_URL: ${{ github.event.inputs.erp_web_url }}
+          REPO_URL: ${{ vars.ERP_WEB_URL }}
+        run: |
+          TARGET_URL="${INPUT_URL:-$REPO_URL}"
+          if [ -z "$TARGET_URL" ]; then
+            TARGET_URL="https://your-vercel-app.vercel.app"
+          fi
+          echo "Building APK pointing to: $TARGET_URL"
+          gradle assembleDebug -PERP_WEB_URL="$TARGET_URL" --no-daemon
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: enterprise-erp-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
