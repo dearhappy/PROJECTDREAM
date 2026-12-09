@@ -21,7 +21,9 @@
       --danger-bg: #fee2e2;
       --warn: #b45309;
       --warn-bg: #fef3c7;
-      --sidebar-w: 260px;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --sidebar-w: 268px;
       --radius: 10px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
@@ -36,217 +38,169 @@
       line-height: 1.5;
       -webkit-tap-highlight-color: transparent;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: 14px;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: 14px; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 15px; border-radius: 8px;
+      border: 1px solid transparent; font-weight: 600; cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+    .btn-warn { background: var(--accent); color: #fff; }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* Forms */
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-weight: 600; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-weight: 600; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
     .input, .select, .textarea {
-      width: 100%;
-      min-height: 42px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px; /* Prevents iOS/Android WebView auto-zoom */
+      width: 100%; min-height: 40px; padding: 8px 11px;
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); color: var(--text); font-size: 15px;
     }
-    .input:focus, .select:focus, .textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
-    }
+    .textarea { min-height: 76px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12); }
 
     /* Login Screen */
     .login-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     }
     .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 32px 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      width: 100%; max-width: 420px; background: var(--surface);
+      border-radius: 14px; padding: 32px 28px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
     }
+    .login-logo-box { margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+    .login-logo-img { max-height: 52px; max-width: 180px; object-fit: contain; display: none; }
     .brand-badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-bottom: 10px;
+      display: inline-block; background: #eff6ff; color: var(--primary);
+      font-weight: 700; font-size: 11px; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px;
     }
-    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card h1 { margin: 0 0 6px; font-size: 21px; }
     .login-card p.sub { margin: 0 0 22px; color: var(--text-muted); font-size: 13px; }
 
     /* App Layout */
     .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
-      width: var(--sidebar-w);
-      background: #0f172a;
-      color: #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-      transition: transform 0.2s;
+      width: var(--sidebar-w); background: #0f172a; color: #e2e8f0;
+      display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.2s;
     }
     .sidebar-header {
-      padding: 18px 18px 14px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 10px;
     }
-    .sidebar-header .title { font-weight: 700; font-size: 15px; color: #fff; }
-    .sidebar-header .subtitle { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .nav-scroll { flex: 1; overflow-y: auto; padding: 12px 10px; }
-    .nav-group { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; padding: 12px 10px 6px; }
+    .sidebar-logo { max-height: 36px; max-width: 110px; object-fit: contain; border-radius: 4px; background: #fff; padding: 2px; display: none; }
+    .sidebar-header .title { font-weight: 700; font-size: 14px; color: #fff; line-height: 1.25; }
+    .sidebar-header .subtitle { font-size: 11px; color: #94a3b8; }
+    .nav-scroll { flex: 1; overflow-y: auto; padding: 10px; }
+    .nav-group { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; padding: 12px 10px 5px; }
     .nav-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      min-height: 42px;
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: left;
-      font-weight: 500;
-      margin-bottom: 2px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; min-height: 39px; border: none; background: transparent;
+      color: #cbd5e1; border-radius: 8px; cursor: pointer; text-align: left; font-weight: 500; margin-bottom: 2px; font-size: 13px;
     }
-    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .nav-item.active { background: var(--primary); color: #fff; font-weight: 600; }
-    .nav-pill { font-size: 10px; padding: 2px 6px; border-radius: 10px; background: rgba(255,255,255,0.12); color: #cbd5e1; }
+    .nav-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; }
 
     .main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .menu-toggle { display: none; min-height: 40px; min-width: 40px; }
+    .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .menu-toggle { display: none; min-height: 38px; min-width: 38px; }
     .context-select { min-height: 36px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); font-size: 13px; max-width: 210px; }
     .user-chip { display: flex; align-items: center; gap: 10px; }
     .user-meta { text-align: right; line-height: 1.25; }
     .user-meta .name { font-weight: 600; font-size: 13px; }
     .user-meta .role { font-size: 11px; color: var(--text-muted); }
 
-    .content { padding: 20px; flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; }
-    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .content { padding: 18px 20px; flex: 1; max-width: 1460px; width: 100%; margin: 0 auto; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .page-header h2 { margin: 0; font-size: 20px; }
 
-    /* Cards & Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+    /* Submodule Tabs */
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; padding-bottom: 1px; }
+    .tab-btn {
+      padding: 9px 14px; border: none; background: transparent; color: var(--text-muted);
+      font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; font-size: 13px;
     }
-    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-val { font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--primary); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Cards, Grids, Charts */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 5px; color: var(--primary); }
+    .kpi-val.warn { color: var(--warn); }
+    .kpi-val.danger { color: var(--danger); }
+    .kpi-val.success { color: var(--success); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 
     /* Tables */
+    .toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-    table { width: 100%; border-collapse: collapse; min-width: 640px; }
-    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
-    th { background: var(--surface-alt); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th { background: var(--surface-alt); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
 
-    /* Badges */
+    /* Badges & Banners */
     .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    .badge-active { background: var(--success-bg); color: var(--success); }
-    .badge-inactive, .badge-suspended { background: var(--danger-bg); color: var(--danger); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-active, .badge-approved { background: var(--success-bg); color: var(--success); }
+    .badge-inactive, .badge-rejected, .badge-critical { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn, .badge-submitted, .badge-under_review, .badge-returned_for_correction { background: var(--warn-bg); color: var(--warn); }
+    .badge-draft, .badge-info { background: var(--info-bg); color: var(--info); }
+    .notice-banner { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
-    }
+    /* Logo Upload Preview */
+    .logo-preview-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px; border: 1px dashed var(--border); border-radius: 10px; background: var(--surface-alt); }
+    .logo-preview-img { max-height: 64px; max-width: 220px; object-fit: contain; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
+
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border-radius: 12px; width: 100%; max-width: 620px;
-      max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0,0,0,0.25);
-    }
-    .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .modal { background: var(--surface); border-radius: 12px; width: 100%; max-width: 720px; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0,0,0,0.28); }
+    .modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
     .modal-header h3 { margin: 0; font-size: 16px; }
-    .modal-body { padding: 20px; overflow-y: auto; }
-    .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
-
-    /* Toast & Loader */
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 2000;
-      padding: 12px 18px; border-radius: 8px; color: #fff; font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; max-width: 360px;
-    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+    .modal-footer { padding: 13px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 2000; padding: 12px 18px; border-radius: 8px; color: #fff; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.22); display: none; max-width: 380px; }
     .toast.show { display: block; }
     .toast.ok { background: #15803d; }
     .toast.err { background: #b91c1c; }
-
-    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
       .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 900; transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .menu-toggle { display: inline-flex; }
-      .content { padding: 14px; }
+      .content { padding: 12px; }
     }
   </style>
 </head>
 <body>
 
-<!-- ==================== LOGIN VIEW ==================== -->
+<!-- ==================== LOGIN VIEW (Built-in Backend API URL) ==================== -->
 <div id="loginView" class="login-wrap">
   <div class="login-card">
-    <span class="brand-badge">Enterprise ERP • Phase 1</span>
-    <h1>Construction Operations Portal</h1>
+    <div class="login-logo-box">
+      <img id="loginLogoImg" class="login-logo-img" alt="Company Logo" />
+    </div>
+    <span class="brand-badge">Enterprise ERP Portal</span>
+    <h1 id="loginOrgTitle">Construction Operations Portal</h1>
     <p class="sub">Sign in with your individual corporate credentials</p>
 
     <form id="loginForm">
@@ -261,11 +215,9 @@
       <button id="loginBtn" type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Sign In</button>
     </form>
 
-    <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:13px;">
+    <div style="margin-top:16px; text-align:right;">
       <button id="forgotPwdBtn" type="button" class="btn btn-secondary btn-sm">Forgot Password?</button>
-      <button id="apiConfigBtn" type="button" class="btn btn-secondary btn-sm">Backend API URL</button>
     </div>
-    <p id="apiStatusHint" style="margin:12px 0 0; font-size:11px; color:var(--text-muted); word-break:break-all;"></p>
   </div>
 </div>
 
@@ -273,8 +225,11 @@
 <div id="appShell" class="app-shell hidden">
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
-      <div class="title" id="sidebarOrgName">Construction ERP</div>
-      <div class="subtitle">Integrated Operations Platform</div>
+      <img id="sidebarLogoImg" class="sidebar-logo" alt="Logo" />
+      <div>
+        <div class="title" id="sidebarOrgName">Construction ERP</div>
+        <div class="subtitle">Integrated Operations</div>
+      </div>
     </div>
     <nav id="navContainer" class="nav-scroll"></nav>
   </aside>
@@ -287,6 +242,7 @@
         <select id="ctxSiteSelect" class="context-select" title="Active Site"></select>
       </div>
       <div class="user-chip">
+        <button id="notifBellBtn" class="btn btn-secondary btn-sm" type="button">Alerts <span id="notifBadge" class="nav-badge hidden">0</span></button>
         <div class="user-meta">
           <div class="name" id="topUserName">-</div>
           <div class="role" id="topUserRole">-</div>
@@ -314,17 +270,13 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    sendPasswordResetEmail,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
   /* --------------------------------------------------------------------------
-   * 1. FIREBASE & API CONFIGURATION
+   * 1. BUILT-IN BACKEND URL & FIREBASE CONFIGURATION
    * -------------------------------------------------------------------------- */
+  const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyQwx3vEcnnHAMRrIXs2QYa-UYOJLs0pJFOKvoHc4Hlry0KUNblg0IOKS6NfywuV4T6/exec";
+
   const firebaseConfig = {
     apiKey: "AIzaSyApEiy6Or0-AD-ocFYMtIFLu46Y5zcqCdQ",
     authDomain: "fieldincharge.firebaseapp.com",
@@ -338,48 +290,891 @@
   const auth = getAuth(fbApp);
 
   const STATE = {
-    gasUrl: localStorage.getItem('ERP_GAS_URL') || '',
     session: null,
     activeRoute: 'dashboard',
+    activeSubTab: 0,
     activeContext: { orgId: 'ORG-01', projectId: '', siteId: '' }
   };
 
   /* --------------------------------------------------------------------------
-   * 2. API CLIENT (CORS-SAFE POST WITH IDEMPOTENCY & FIREBASE JWT)
+   * 2. COMPLETE MODULE & FORM METADATA (ALL 12 DEPARTMENTS — PHASES 2, 3, 4, 5)
    * -------------------------------------------------------------------------- */
-  async function apiCall(action, payload = {}) {
-    if (!STATE.gasUrl) {
-      throw new Error('Backend GAS Web App URL is not configured. Click "Backend API URL" to set it.');
-    }
-    const currentUser = auth.currentUser;
-    if (!currentUser && action !== 'system.ping') {
-      throw new Error('Not authenticated. Please sign in again.');
-    }
-    const token = currentUser ? await currentUser.getIdToken() : '';
+  const MODULE_SPECS = {
+    PM: {
+      title: 'Project Management & Planning',
+      tabs: [
+        {
+          label: 'Work Orders', table: 'PM_Work_Orders', pk: 'wo_id', workflow: true,
+          cols: ['wo_id', 'wo_number', 'contractor_id', 'scope_title', 'wo_value', 'start_date', 'end_date', 'workflow_status'],
+          fields: [
+            { k: 'wo_number', l: 'Work Order No.', req: true },
+            { k: 'contractor_id', l: 'Contractor ID / Name', req: true },
+            { k: 'scope_title', l: 'Scope Title', req: true },
+            { k: 'wo_value', l: 'WO Value (INR)', t: 'number', req: true },
+            { k: 'start_date', l: 'Start Date', t: 'date' },
+            { k: 'end_date', l: 'End Date', t: 'date' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Milestones', table: 'PM_Milestones', pk: 'ms_id',
+          cols: ['ms_id', 'milestone_name', 'planned_date', 'actual_date', 'weightage_pct', 'completion_pct', 'status'],
+          fields: [
+            { k: 'milestone_name', l: 'Milestone Name', req: true },
+            { k: 'planned_date', l: 'Planned Date', t: 'date', req: true },
+            { k: 'actual_date', l: 'Actual Date', t: 'date' },
+            { k: 'weightage_pct', l: 'Weightage (%)', t: 'number' },
+            { k: 'completion_pct', l: 'Completion (%)', t: 'number' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ON_TRACK', 'DELAYED', 'COMPLETED'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Schedules (Plan vs Actual)', table: 'PM_Schedules', pk: 'sch_id',
+          cols: ['sch_id', 'activity_code', 'activity_name', 'planned_qty', 'actual_qty', 'uom', 'progress_pct', 'status'],
+          fields: [
+            { k: 'activity_code', l: 'Activity Code', req: true },
+            { k: 'activity_name', l: 'Activity Name', req: true },
+            { k: 'planned_start', l: 'Planned Start', t: 'date' },
+            { k: 'planned_end', l: 'Planned End', t: 'date' },
+            { k: 'planned_qty', l: 'Planned Qty', t: 'number' },
+            { k: 'actual_qty', l: 'Actual Qty', t: 'number' },
+            { k: 'uom', l: 'UOM' },
+            { k: 'progress_pct', l: 'Progress (%)', t: 'number' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['IN_PROGRESS', 'COMPLETED', 'DELAYED'] }
+          ]
+        },
+        {
+          label: 'Delays & Deviations', table: 'PM_Delays_Deviations', pk: 'dly_id',
+          cols: ['dly_id', 'report_date', 'record_type', 'activity_ref', 'delay_days', 'impact_level', 'status'],
+          fields: [
+            { k: 'report_date', l: 'Report Date', t: 'date', req: true },
+            { k: 'record_type', l: 'Type', t: 'select', opts: ['DELAY', 'DEVIATION'] },
+            { k: 'activity_ref', l: 'Activity Ref', req: true },
+            { k: 'delay_days', l: 'Delay (Days)', t: 'number' },
+            { k: 'impact_level', l: 'Impact', t: 'select', opts: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] },
+            { k: 'root_cause', l: 'Root Cause', t: 'textarea', req: true },
+            { k: 'mitigation_plan', l: 'Mitigation Plan', t: 'textarea' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['OPEN', 'MITIGATED', 'CLOSED'] }
+          ]
+        },
+        {
+          label: 'Site Instructions', table: 'PM_Site_Instructions', pk: 'si_id',
+          cols: ['si_id', 'si_date', 'subject', 'issued_by', 'assigned_to', 'target_date', 'status'],
+          fields: [
+            { k: 'si_date', l: 'Date', t: 'date', req: true },
+            { k: 'subject', l: 'Subject', req: true },
+            { k: 'issued_by', l: 'Issued By' },
+            { k: 'assigned_to', l: 'Assigned To' },
+            { k: 'target_date', l: 'Target Date', t: 'date' },
+            { k: 'instruction_details', l: 'Instruction Details', t: 'textarea', req: true },
+            { k: 'status', l: 'Status', t: 'select', opts: ['OPEN', 'COMPLIED', 'CLOSED'] }
+          ]
+        }
+      ]
+    },
 
-    const res = await fetch(STATE.gasUrl, {
+    OPS: {
+      title: 'Construction Operations & DPR',
+      tabs: [
+        {
+          label: 'Daily Progress Report (DPR)', table: 'OPS_DPR_Header', pk: 'dpr_id', workflow: true,
+          cols: ['dpr_id', 'dpr_date', 'location_zone', 'activity_summary', 'executed_qty', 'uom', 'manpower_skilled', 'manpower_unskilled', 'workflow_status'],
+          fields: [
+            { k: 'dpr_date', l: 'DPR Date', t: 'date', req: true },
+            { k: 'weather', l: 'Weather', t: 'select', opts: ['CLEAR', 'RAINY', 'CLOUDY', 'EXTREME_HEAT'] },
+            { k: 'location_zone', l: 'Location / Zone', req: true },
+            { k: 'activity_summary', l: 'Activity Executed', req: true },
+            { k: 'boq_item_ref', l: 'BOQ Item Ref' },
+            { k: 'executed_qty', l: 'Executed Qty', t: 'number', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'manpower_skilled', l: 'Skilled Manpower', t: 'number' },
+            { k: 'manpower_unskilled', l: 'Unskilled Manpower', t: 'number' },
+            { k: 'equipment_deployed', l: 'Equipment Deployed' },
+            { k: 'contractor_id', l: 'Contractor' },
+            { k: 'remarks', l: 'Site Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Work Permits (PTW)', table: 'OPS_Work_Permits', pk: 'ptw_id', workflow: true,
+          cols: ['ptw_id', 'permit_date', 'permit_type', 'location', 'contractor_id', 'valid_from', 'valid_to', 'workflow_status'],
+          fields: [
+            { k: 'permit_date', l: 'Permit Date', t: 'date', req: true },
+            { k: 'permit_type', l: 'Permit Type', t: 'select', opts: ['HOT_WORK', 'WORK_AT_HEIGHT', 'CONFINED_SPACE', 'EXCAVATION', 'ELECTRICAL', 'LIFTING'] },
+            { k: 'location', l: 'Work Location', req: true },
+            { k: 'contractor_id', l: 'Contractor' },
+            { k: 'valid_from', l: 'Valid From' },
+            { k: 'valid_to', l: 'Valid To' },
+            { k: 'hazards_controls', l: 'Hazards & Controls', t: 'textarea', req: true }
+          ]
+        },
+        {
+          label: 'Material Consumption', table: 'OPS_Material_Consumption', pk: 'mcon_id',
+          cols: ['mcon_id', 'consumption_date', 'material_code', 'material_name', 'qty_used', 'uom', 'activity_ref'],
+          fields: [
+            { k: 'consumption_date', l: 'Date', t: 'date', req: true },
+            { k: 'material_code', l: 'Material Code', req: true },
+            { k: 'material_name', l: 'Material Name', req: true },
+            { k: 'qty_used', l: 'Qty Consumed', t: 'number', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'activity_ref', l: 'Activity / Structure' },
+            { k: 'contractor_id', l: 'Contractor' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Equipment Log', table: 'OPS_Equipment_Log', pk: 'eqlog_id',
+          cols: ['eqlog_id', 'log_date', 'equipment_name', 'asset_code', 'running_hours', 'idle_hours', 'breakdown_hours', 'fuel_litres'],
+          fields: [
+            { k: 'log_date', l: 'Date', t: 'date', req: true },
+            { k: 'equipment_name', l: 'Equipment Name', req: true },
+            { k: 'asset_code', l: 'Asset Code' },
+            { k: 'running_hours', l: 'Running Hrs', t: 'number' },
+            { k: 'idle_hours', l: 'Idle Hrs', t: 'number' },
+            { k: 'breakdown_hours', l: 'Breakdown Hrs', t: 'number' },
+            { k: 'fuel_litres', l: 'Fuel (Litres)', t: 'number' },
+            { k: 'operator_name', l: 'Operator Name' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Work Inspections', table: 'OPS_Work_Inspections', pk: 'winsp_id', workflow: true,
+          cols: ['winsp_id', 'inspection_date', 'activity_name', 'location', 'result', 'workflow_status'],
+          fields: [
+            { k: 'inspection_date', l: 'Date', t: 'date', req: true },
+            { k: 'activity_name', l: 'Activity', req: true },
+            { k: 'location', l: 'Location', req: true },
+            { k: 'contractor_id', l: 'Contractor' },
+            { k: 'result', l: 'Result', t: 'select', opts: ['PASSED', 'REWORK_REQUIRED', 'HOLD'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    BILL: {
+      title: 'Monthly RA Billing & Commercial',
+      tabs: [
+        {
+          label: 'Monthly RA Bills', table: 'BILL_RA_Header', pk: 'ra_id', workflow: true,
+          cols: ['ra_id', 'ra_number', 'bill_type', 'party_name', 'billing_month', 'current_bill_amount', 'gst_amount', 'net_payable', 'workflow_status'],
+          fields: [
+            { k: 'ra_number', l: 'RA Bill No. (e.g. RA-01)', req: true },
+            { k: 'bill_type', l: 'Bill Type', t: 'select', opts: ['CLIENT_BILL', 'CONTRACTOR_BILL'] },
+            { k: 'party_name', l: 'Client / Contractor Name', req: true },
+            { k: 'billing_month', l: 'Billing Month (YYYY-MM)', req: true },
+            { k: 'gross_amount', l: 'Cumulative Gross Amount (INR)', t: 'number', req: true },
+            { k: 'prev_billed_amount', l: 'Previous Billed Amount (INR)', t: 'number' },
+            { k: 'retention_pct', l: 'Retention (%)', t: 'number' },
+            { k: 'deductions', l: 'Other Deductions (INR)', t: 'number' },
+            { k: 'gst_pct', l: 'GST (%)', t: 'number' },
+            { k: 'certification_status', l: 'Client Certification', t: 'select', opts: ['PENDING', 'SUBMITTED', 'CERTIFIED', 'PAID'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'BOQ Master', table: 'BILL_BOQ_Master', pk: 'boq_id',
+          cols: ['boq_id', 'item_code', 'description', 'uom', 'contract_qty', 'contract_rate', 'contract_amount', 'executed_qty_cum'],
+          fields: [
+            { k: 'item_code', l: 'BOQ Item Code', req: true },
+            { k: 'description', l: 'Item Description', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'contract_qty', l: 'Contract Qty', t: 'number', req: true },
+            { k: 'contract_rate', l: 'Contract Rate (INR)', t: 'number', req: true },
+            { k: 'billed_qty_cum', l: 'Billed Qty (Cum.)', t: 'number' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'COMPLETED'] }
+          ]
+        },
+        {
+          label: 'Measurement Book (MB)', table: 'BILL_Measurement_Book', pk: 'mb_id', workflow: true,
+          cols: ['mb_id', 'mb_date', 'boq_id', 'location', 'length', 'breadth', 'depth', 'measured_qty', 'uom', 'workflow_status'],
+          fields: [
+            { k: 'mb_date', l: 'Measurement Date', t: 'date', req: true },
+            { k: 'boq_id', l: 'BOQ ID (e.g. BOQ-00001)', req: true },
+            { k: 'contractor_id', l: 'Contractor' },
+            { k: 'location', l: 'Chainage / Location', req: true },
+            { k: 'length', l: 'Length', t: 'number' },
+            { k: 'breadth', l: 'Breadth', t: 'number' },
+            { k: 'depth', l: 'Depth / Height', t: 'number' },
+            { k: 'nos', l: 'Nos.', t: 'number' },
+            { k: 'measured_qty', l: 'Measured Qty (auto L×B×D×N if blank)', t: 'number' },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'joint_verified_by', l: 'Jointly Verified By' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Variations & Extra Claims', table: 'BILL_Variations_Claims', pk: 'var_id', workflow: true,
+          cols: ['var_id', 'claim_date', 'claim_type', 'description', 'claimed_amount', 'approved_amount', 'workflow_status'],
+          fields: [
+            { k: 'claim_date', l: 'Claim Date', t: 'date', req: true },
+            { k: 'claim_type', l: 'Type', t: 'select', opts: ['VARIATION_ORDER', 'EXTRA_ITEM', 'ESCALATION'] },
+            { k: 'description', l: 'Description', req: true },
+            { k: 'claimed_qty', l: 'Claimed Qty', t: 'number', req: true },
+            { k: 'uom', l: 'UOM' },
+            { k: 'rate', l: 'Rate (INR)', t: 'number', req: true },
+            { k: 'approved_amount', l: 'Approved Amount (INR)', t: 'number' }
+          ]
+        },
+        {
+          label: 'Payments & Retention', table: 'BILL_Payments_Retention', pk: 'pay_id',
+          cols: ['pay_id', 'ra_id', 'invoice_no', 'certified_amount', 'received_amount', 'retention_held', 'balance_due', 'payment_status'],
+          fields: [
+            { k: 'ra_id', l: 'RA Bill ID', req: true },
+            { k: 'payment_date', l: 'Payment Date', t: 'date', req: true },
+            { k: 'invoice_no', l: 'Invoice No.', req: true },
+            { k: 'certified_amount', l: 'Certified Amount (INR)', t: 'number', req: true },
+            { k: 'received_amount', l: 'Received Amount (INR)', t: 'number' },
+            { k: 'tds_deducted', l: 'TDS Deducted (INR)', t: 'number' },
+            { k: 'retention_held', l: 'Retention Held (INR)', t: 'number' },
+            { k: 'payment_status', l: 'Status', t: 'select', opts: ['PENDING', 'PARTIAL', 'PAID'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Customers Master', table: 'Customer_Master', pk: 'customer_id',
+          cols: ['customer_id', 'customer_name', 'gstin', 'contact_email', 'phone', 'status'],
+          fields: [
+            { k: 'customer_name', l: 'Customer Name', req: true },
+            { k: 'gstin', l: 'GSTIN' },
+            { k: 'billing_address', l: 'Billing Address', t: 'textarea' },
+            { k: 'contact_email', l: 'Email' },
+            { k: 'phone', l: 'Phone' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'INACTIVE'] }
+          ]
+        }
+      ]
+    },
+
+    HSE: {
+      title: 'Health, Safety & Environment (HSE)',
+      tabs: [
+        {
+          label: 'Observations & CAPA', table: 'HSE_Observations_CAPA', pk: 'obs_id', workflow: true,
+          cols: ['obs_id', 'obs_date', 'obs_type', 'severity', 'location', 'description', 'target_date', 'workflow_status'],
+          fields: [
+            { k: 'obs_date', l: 'Date', t: 'date', req: true },
+            { k: 'obs_type', l: 'Type', t: 'select', opts: ['UNSAFE_ACT', 'UNSAFE_CONDITION', 'PPE_VIOLATION', 'HOUSEKEEPING', 'ENVIRONMENTAL'] },
+            { k: 'severity', l: 'Severity', t: 'select', opts: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] },
+            { k: 'location', l: 'Site Location', req: true },
+            { k: 'description', l: 'Observation Details', t: 'textarea', req: true },
+            { k: 'corrective_action', l: 'Corrective / Preventive Action', t: 'textarea' },
+            { k: 'action_owner_id', l: 'Action Owner' },
+            { k: 'target_date', l: 'Target Closure Date', t: 'date' }
+          ]
+        },
+        {
+          label: 'Daily Safety Report', table: 'HSE_Daily_Reports', pk: 'hse_id',
+          cols: ['hse_id', 'report_date', 'manpower_count', 'safe_manhours', 'tbt_count', 'ptw_issued', 'unsafe_acts', 'fire_check_status'],
+          fields: [
+            { k: 'report_date', l: 'Date', t: 'date', req: true },
+            { k: 'manpower_count', l: 'Total Manpower', t: 'number', req: true },
+            { k: 'safe_manhours', l: 'Safe Manhours', t: 'number' },
+            { k: 'tbt_count', l: 'TBTs Conducted', t: 'number' },
+            { k: 'ptw_issued', l: 'Work Permits Issued', t: 'number' },
+            { k: 'unsafe_acts', l: 'Unsafe Acts', t: 'number' },
+            { k: 'unsafe_conditions', l: 'Unsafe Conditions', t: 'number' },
+            { k: 'fire_check_status', l: 'Fire Preparedness', t: 'select', opts: ['OK', 'ACTION_NEEDED'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Incidents & Near-Miss', table: 'HSE_Incidents_NearMiss', pk: 'inc_id',
+          cols: ['inc_id', 'incident_date', 'incident_type', 'severity', 'location', 'injured_person', 'status'],
+          fields: [
+            { k: 'incident_date', l: 'Incident Date', t: 'date', req: true },
+            { k: 'incident_type', l: 'Type', t: 'select', opts: ['NEAR_MISS', 'FIRST_AID', 'MEDICAL_TREATMENT', 'LTI', 'PROPERTY_DAMAGE', 'FATALITY'] },
+            { k: 'severity', l: 'Severity', t: 'select', opts: ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] },
+            { k: 'location', l: 'Location', req: true },
+            { k: 'injured_person', l: 'Affected Person (if any)' },
+            { k: 'description', l: 'Incident Description', t: 'textarea', req: true },
+            { k: 'root_cause', l: 'Root Cause', t: 'textarea' },
+            { k: 'preventive_action', l: 'Preventive Action', t: 'textarea' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['OPEN', 'INVESTIGATING', 'CLOSED'] }
+          ]
+        },
+        {
+          label: 'TBT & Safety Training', table: 'HSE_TBT_Training', pk: 'tbt_id',
+          cols: ['tbt_id', 'session_date', 'session_type', 'topic', 'trainer_name', 'attendee_count'],
+          fields: [
+            { k: 'session_date', l: 'Date', t: 'date', req: true },
+            { k: 'session_type', l: 'Type', t: 'select', opts: ['TOOLBOX_TALK', 'SAFETY_INDUCTION', 'FIRE_DRILL', 'SPECIAL_TRAINING'] },
+            { k: 'topic', l: 'Topic', req: true },
+            { k: 'trainer_name', l: 'Trainer / Officer', req: true },
+            { k: 'attendee_count', l: 'Attendees Count', t: 'number', req: true },
+            { k: 'contractor_id', l: 'Contractor' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Inspections & JSA', table: 'HSE_Inspections_JSA', pk: 'jsa_id',
+          cols: ['jsa_id', 'inspection_date', 'inspection_type', 'equipment_or_area', 'ppe_compliance_pct', 'status'],
+          fields: [
+            { k: 'inspection_date', l: 'Date', t: 'date', req: true },
+            { k: 'inspection_type', l: 'Type', t: 'select', opts: ['JSA_RISK_ASSESSMENT', 'PPE_INSPECTION', 'EQUIPMENT_SAFETY', 'ENVIRONMENTAL_WASTE'] },
+            { k: 'equipment_or_area', l: 'Equipment / Area', req: true },
+            { k: 'hazards_identified', l: 'Hazards Identified', t: 'textarea' },
+            { k: 'ppe_compliance_pct', l: 'PPE Compliance (%)', t: 'number' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['COMPLIANT', 'ACTION_REQUIRED'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    HR: {
+      title: 'Human Resources & Manpower',
+      tabs: [
+        {
+          label: 'Employee Master', table: 'Employee_Master', pk: 'emp_id',
+          cols: ['emp_id', 'emp_code', 'full_name', 'category', 'designation', 'doj', 'phone', 'status'],
+          fields: [
+            { k: 'emp_code', l: 'Employee Code', req: true },
+            { k: 'full_name', l: 'Full Name', req: true },
+            { k: 'category', l: 'Category', t: 'select', opts: ['STAFF', 'WORKER', 'CONTRACTUAL'] },
+            { k: 'designation', l: 'Designation', req: true },
+            { k: 'doj', l: 'Date of Joining', t: 'date' },
+            { k: 'phone', l: 'Phone' },
+            { k: 'email', l: 'Email' },
+            { k: 'uan_no', l: 'EPF UAN No.' },
+            { k: 'esic_no', l: 'ESIC No.' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'ON_LEAVE', 'EXITED'] }
+          ]
+        },
+        {
+          label: 'Daily Attendance', table: 'HR_Attendance', pk: 'att_id',
+          cols: ['att_id', 'att_date', 'emp_id', 'emp_name', 'shift', 'attendance_status', 'overtime_hrs'],
+          fields: [
+            { k: 'att_date', l: 'Date', t: 'date', req: true },
+            { k: 'emp_id', l: 'Employee ID', req: true },
+            { k: 'emp_name', l: 'Employee Name', req: true },
+            { k: 'shift', l: 'Shift', t: 'select', opts: ['GENERAL', 'MORNING', 'EVENING', 'NIGHT'] },
+            { k: 'in_time', l: 'In Time' },
+            { k: 'out_time', l: 'Out Time' },
+            { k: 'attendance_status', l: 'Status', t: 'select', opts: ['PRESENT', 'ABSENT', 'HALF_DAY', 'LEAVE', 'WEEK_OFF'] },
+            { k: 'overtime_hrs', l: 'Overtime (Hrs)', t: 'number' }
+          ]
+        },
+        {
+          label: 'Leave Requests', table: 'HR_Leave_Requests', pk: 'lv_id', workflow: true,
+          cols: ['lv_id', 'emp_name', 'leave_type', 'from_date', 'to_date', 'days', 'workflow_status'],
+          fields: [
+            { k: 'emp_id', l: 'Employee ID', req: true },
+            { k: 'emp_name', l: 'Employee Name', req: true },
+            { k: 'leave_type', l: 'Leave Type', t: 'select', opts: ['CL', 'SL', 'EL', 'LWP'] },
+            { k: 'from_date', l: 'From Date', t: 'date', req: true },
+            { k: 'to_date', l: 'To Date', t: 'date', req: true },
+            { k: 'days', l: 'Total Days', t: 'number', req: true },
+            { k: 'reason', l: 'Reason', t: 'textarea', req: true }
+          ]
+        },
+        {
+          label: 'Contractor Labour', table: 'HR_Contractor_Labour', pk: 'clab_id',
+          cols: ['clab_id', 'report_date', 'contractor_id', 'trade', 'skilled_count', 'unskilled_count', 'pf_esic_verified'],
+          fields: [
+            { k: 'report_date', l: 'Date', t: 'date', req: true },
+            { k: 'contractor_id', l: 'Contractor', req: true },
+            { k: 'trade', l: 'Trade (Mason/Fitter/Rigger)', req: true },
+            { k: 'skilled_count', l: 'Skilled Count', t: 'number' },
+            { k: 'unskilled_count', l: 'Unskilled Count', t: 'number' },
+            { k: 'pf_esic_verified', l: 'PF/ESIC Verified', t: 'select', opts: ['YES', 'NO', 'NA'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Payroll Inputs & OT', table: 'HR_Overtime_Payroll', pk: 'ot_id',
+          cols: ['ot_id', 'payroll_month', 'emp_name', 'days_worked', 'ot_hours', 'gross_wages', 'net_payable', 'status'],
+          fields: [
+            { k: 'payroll_month', l: 'Month (YYYY-MM)', req: true },
+            { k: 'emp_id', l: 'Employee ID', req: true },
+            { k: 'emp_name', l: 'Employee Name', req: true },
+            { k: 'days_worked', l: 'Days Worked', t: 'number' },
+            { k: 'ot_hours', l: 'OT Hours', t: 'number' },
+            { k: 'gross_wages', l: 'Gross Wages (INR)', t: 'number', req: true },
+            { k: 'deductions', l: 'Deductions (PF/ESIC/Adv)', t: 'number' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['DRAFT', 'VERIFIED', 'DISBURSED'] }
+          ]
+        },
+        {
+          label: 'Shifts & Transfers/Exit', table: 'HR_Transfers_Exit', pk: 'trf_id',
+          cols: ['trf_id', 'emp_name', 'event_type', 'from_site', 'to_site', 'effective_date', 'clearance_status'],
+          fields: [
+            { k: 'emp_id', l: 'Employee ID', req: true },
+            { k: 'emp_name', l: 'Employee Name', req: true },
+            { k: 'event_type', l: 'Event Type', t: 'select', opts: ['SITE_TRANSFER', 'DEPT_TRANSFER', 'RESIGNATION', 'TERMINATION'] },
+            { k: 'from_site', l: 'From Site' },
+            { k: 'to_site', l: 'To Site (if transfer)' },
+            { k: 'effective_date', l: 'Effective Date', t: 'date', req: true },
+            { k: 'clearance_status', l: 'Clearance', t: 'select', opts: ['PENDING', 'CLEARED'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    LOG: {
+      title: 'Logistics & Transportation',
+      tabs: [
+        {
+          label: 'Vehicle Master', table: 'LOG_Vehicle_Master', pk: 'veh_id',
+          cols: ['veh_id', 'reg_number', 'vehicle_type', 'driver_name', 'insurance_exp', 'fitness_exp', 'puc_exp', 'status'],
+          fields: [
+            { k: 'reg_number', l: 'Registration No.', req: true },
+            { k: 'vehicle_type', l: 'Vehicle Type', t: 'select', opts: ['TIPPER', 'HYDRA', 'TRANSIT_MIXER', 'TRUCK', 'PICKUP', 'BUS', 'CAR'] },
+            { k: 'driver_name', l: 'Driver Name', req: true },
+            { k: 'driver_licence_exp', l: 'Driver Licence Expiry', t: 'date' },
+            { k: 'insurance_exp', l: 'Insurance Expiry', t: 'date' },
+            { k: 'fitness_exp', l: 'Fitness Cert Expiry', t: 'date' },
+            { k: 'puc_exp', l: 'PUC Expiry', t: 'date' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'MAINTENANCE', 'INACTIVE'] }
+          ]
+        },
+        {
+          label: 'Vehicle Logbook', table: 'LOG_Vehicle_Logbook', pk: 'vlog_id',
+          cols: ['vlog_id', 'log_date', 'reg_number', 'start_km', 'end_km', 'total_km', 'driver_name', 'purpose'],
+          fields: [
+            { k: 'log_date', l: 'Date', t: 'date', req: true },
+            { k: 'reg_number', l: 'Vehicle Reg No.', req: true },
+            { k: 'start_km', l: 'Start KM', t: 'number', req: true },
+            { k: 'end_km', l: 'End KM', t: 'number', req: true },
+            { k: 'driver_name', l: 'Driver Name' },
+            { k: 'purpose', l: 'Trip Purpose', req: true }
+          ]
+        },
+        {
+          label: 'Fuel & Maintenance', table: 'LOG_Fuel_Maintenance', pk: 'fm_id',
+          cols: ['fm_id', 'entry_date', 'reg_number', 'entry_type', 'fuel_litres', 'cost_inr', 'odometer_km'],
+          fields: [
+            { k: 'entry_date', l: 'Date', t: 'date', req: true },
+            { k: 'reg_number', l: 'Vehicle Reg No.', req: true },
+            { k: 'entry_type', l: 'Type', t: 'select', opts: ['FUEL_REFILL', 'PREVENTIVE_MAINTENANCE', 'REPAIR'] },
+            { k: 'fuel_litres', l: 'Fuel (Litres)', t: 'number' },
+            { k: 'cost_inr', l: 'Cost (INR)', t: 'number', req: true },
+            { k: 'odometer_km', l: 'Odometer KM', t: 'number' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Gate Passes (In/Out)', table: 'LOG_Gate_Passes', pk: 'gp_id',
+          cols: ['gp_id', 'pass_date', 'pass_type', 'vehicle_no', 'material_desc', 'qty', 'uom', 'party_name'],
+          fields: [
+            { k: 'pass_date', l: 'Date', t: 'date', req: true },
+            { k: 'pass_type', l: 'Pass Type', t: 'select', opts: ['INWARD', 'OUTWARD_RETURNABLE', 'OUTWARD_NON_RETURNABLE'] },
+            { k: 'vehicle_no', l: 'Vehicle No.', req: true },
+            { k: 'material_desc', l: 'Material Description', req: true },
+            { k: 'qty', l: 'Quantity', t: 'number' },
+            { k: 'uom', l: 'UOM' },
+            { k: 'party_name', l: 'Vendor / Party' },
+            { k: 'security_officer', l: 'Security Officer' }
+          ]
+        },
+        {
+          label: 'Transport Requests', table: 'LOG_Transport_Requests', pk: 'trq_id', workflow: true,
+          cols: ['trq_id', 'req_date', 'from_location', 'to_location', 'vehicle_type', 'required_date', 'workflow_status'],
+          fields: [
+            { k: 'req_date', l: 'Request Date', t: 'date', req: true },
+            { k: 'from_location', l: 'From Location', req: true },
+            { k: 'to_location', l: 'To Location', req: true },
+            { k: 'material_desc', l: 'Material / Personnel', req: true },
+            { k: 'vehicle_type', l: 'Vehicle Type Required' },
+            { k: 'required_date', l: 'Required By Date', t: 'date', req: true }
+          ]
+        }
+      ]
+    },
+
+    FAC: {
+      title: 'Administration & Facility Management',
+      tabs: [
+        {
+          label: 'Accommodation', table: 'ADM_Accommodation', pk: 'acc_id',
+          cols: ['acc_id', 'camp_name', 'room_no', 'bed_no', 'emp_name', 'allocated_date', 'status'],
+          fields: [
+            { k: 'camp_name', l: 'Camp / Colony Name', req: true },
+            { k: 'room_no', l: 'Room No.', req: true },
+            { k: 'bed_no', l: 'Bed No.' },
+            { k: 'emp_id', l: 'Employee ID' },
+            { k: 'emp_name', l: 'Occupant Name', req: true },
+            { k: 'allocated_date', l: 'Allocated Date', t: 'date' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['OCCUPIED', 'VACATED'] }
+          ]
+        },
+        {
+          label: 'Utilities & Canteen', table: 'ADM_Utilities_Canteen', pk: 'utl_id',
+          cols: ['utl_id', 'record_date', 'category', 'meter_or_headcount', 'cost_inr', 'vendor_name'],
+          fields: [
+            { k: 'record_date', l: 'Date', t: 'date', req: true },
+            { k: 'category', l: 'Category', t: 'select', opts: ['ELECTRICITY', 'WATER_SUPPLY', 'CANTEEN', 'HOUSEKEEPING', 'OFFICE_MAINTENANCE'] },
+            { k: 'meter_or_headcount', l: 'Units / Headcount' },
+            { k: 'cost_inr', l: 'Expense (INR)', t: 'number', req: true },
+            { k: 'vendor_name', l: 'Vendor / Provider' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Visitor Log', table: 'ADM_Visitor_Log', pk: 'vis_id',
+          cols: ['vis_id', 'visit_date', 'visitor_name', 'company', 'purpose', 'host_name', 'in_time', 'out_time'],
+          fields: [
+            { k: 'visit_date', l: 'Date', t: 'date', req: true },
+            { k: 'visitor_name', l: 'Visitor Name', req: true },
+            { k: 'company', l: 'Company / Organisation' },
+            { k: 'purpose', l: 'Purpose of Visit', req: true },
+            { k: 'host_name', l: 'Host Employee' },
+            { k: 'in_time', l: 'In Time' },
+            { k: 'out_time', l: 'Out Time' }
+          ]
+        },
+        {
+          label: 'Facility Complaints', table: 'ADM_Facility_Complaints', pk: 'cmp_id',
+          cols: ['cmp_id', 'complaint_date', 'category', 'location', 'description', 'status'],
+          fields: [
+            { k: 'complaint_date', l: 'Date', t: 'date', req: true },
+            { k: 'category', l: 'Category', t: 'select', opts: ['ELECTRICAL', 'PLUMBING', 'ACCOMMODATION', 'CANTEEN', 'HYGIENE', 'IT_OFFICE'] },
+            { k: 'location', l: 'Location', req: true },
+            { k: 'description', l: 'Complaint Details', t: 'textarea', req: true },
+            { k: 'reported_by', l: 'Reported By' },
+            { k: 'assigned_to', l: 'Assigned To' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['OPEN', 'IN_PROGRESS', 'RESOLVED'] },
+            { k: 'resolution_remarks', l: 'Resolution Remarks', t: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    FIN: {
+      title: 'Finance & Accounts',
+      tabs: [
+        {
+          label: 'Site Expenses & Petty Cash', table: 'FIN_Expenses_PettyCash', pk: 'exp_id',
+          cols: ['exp_id', 'expense_date', 'category', 'voucher_no', 'amount_inr', 'paid_to', 'payment_mode'],
+          fields: [
+            { k: 'expense_date', l: 'Date', t: 'date', req: true },
+            { k: 'cc_id', l: 'Cost Centre ID' },
+            { k: 'category', l: 'Expense Category', t: 'select', opts: ['SITE_MISC', 'FUEL', 'LOCAL_PURCHASE', 'WELFARE', 'TRAVEL', 'UTILITIES'] },
+            { k: 'voucher_no', l: 'Voucher No.', req: true },
+            { k: 'amount_inr', l: 'Amount (INR)', t: 'number', req: true },
+            { k: 'paid_to', l: 'Paid To', req: true },
+            { k: 'payment_mode', l: 'Mode', t: 'select', opts: ['PETTY_CASH', 'UPI', 'NEFT_RTGS', 'CHEQUE'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Expense Claims', table: 'FIN_Expense_Claims', pk: 'clm_id', workflow: true,
+          cols: ['clm_id', 'claim_date', 'emp_name', 'category', 'amount_inr', 'workflow_status'],
+          fields: [
+            { k: 'claim_date', l: 'Claim Date', t: 'date', req: true },
+            { k: 'emp_id', l: 'Employee ID', req: true },
+            { k: 'emp_name', l: 'Employee Name', req: true },
+            { k: 'cc_id', l: 'Cost Centre ID' },
+            { k: 'category', l: 'Category', t: 'select', opts: ['TRAVEL', 'LODGING', 'SITE_PURCHASE', 'CLIENT_MEETING'] },
+            { k: 'amount_inr', l: 'Claim Amount (INR)', t: 'number', req: true },
+            { k: 'description', l: 'Description', t: 'textarea', req: true }
+          ]
+        },
+        {
+          label: 'Vendor Payments', table: 'FIN_Vendor_Payments', pk: 'vpay_id', workflow: true,
+          cols: ['vpay_id', 'payment_date', 'vendor_id', 'po_id', 'invoice_no', 'invoice_amount', 'tds_amount', 'net_paid', 'workflow_status'],
+          fields: [
+            { k: 'payment_date', l: 'Date', t: 'date', req: true },
+            { k: 'vendor_id', l: 'Vendor ID / Name', req: true },
+            { k: 'po_id', l: 'PO Reference' },
+            { k: 'invoice_no', l: 'Invoice No.', req: true },
+            { k: 'invoice_amount', l: 'Invoice Amount (INR)', t: 'number', req: true },
+            { k: 'tds_amount', l: 'TDS Amount (INR)', t: 'number' }
+          ]
+        },
+        {
+          label: 'Cost Centres (Budget vs Actual)', table: 'FIN_Cost_Centres', pk: 'cc_id',
+          cols: ['cc_id', 'cc_code', 'cc_name', 'budget_amount', 'actual_spent', 'variance', 'status'],
+          fields: [
+            { k: 'cc_code', l: 'Cost Centre Code', req: true },
+            { k: 'cc_name', l: 'Cost Centre Name', req: true },
+            { k: 'budget_amount', l: 'Budget (INR)', t: 'number', req: true },
+            { k: 'actual_spent', l: 'Actual Spent (INR)', t: 'number' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'CLOSED'] }
+          ]
+        },
+        {
+          label: 'Employee Advances', table: 'FIN_Employee_Advances', pk: 'adv_id', workflow: true,
+          cols: ['adv_id', 'request_date', 'emp_name', 'amount_inr', 'settled_amount', 'purpose', 'workflow_status'],
+          fields: [
+            { k: 'request_date', l: 'Request Date', t: 'date', req: true },
+            { k: 'emp_id', l: 'Employee ID', req: true },
+            { k: 'emp_name', l: 'Employee Name', req: true },
+            { k: 'amount_inr', l: 'Advance Amount (INR)', t: 'number', req: true },
+            { k: 'settled_amount', l: 'Settled Amount (INR)', t: 'number' },
+            { k: 'purpose', l: 'Purpose', t: 'textarea', req: true }
+          ]
+        }
+      ]
+    },
+
+    PROC: {
+      title: 'Procurement & Vendor Management',
+      tabs: [
+        {
+          label: 'Material Requisitions (MR)', table: 'PROC_Material_Requisitions', pk: 'mr_id', workflow: true,
+          cols: ['mr_id', 'mr_date', 'material_code', 'material_name', 'qty_requested', 'uom', 'required_by_date', 'workflow_status'],
+          fields: [
+            { k: 'mr_date', l: 'MR Date', t: 'date', req: true },
+            { k: 'material_code', l: 'Material Code', req: true },
+            { k: 'material_name', l: 'Material Name', req: true },
+            { k: 'qty_requested', l: 'Quantity Requested', t: 'number', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'required_by_date', l: 'Required By Date', t: 'date', req: true },
+            { k: 'estimated_cost', l: 'Estimated Cost (INR)', t: 'number' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Purchase Orders (PO)', table: 'PROC_Purchase_Orders', pk: 'po_id', workflow: true,
+          cols: ['po_id', 'po_number', 'po_date', 'vendor_id', 'material_summary', 'total_po_value', 'delivery_date', 'workflow_status'],
+          fields: [
+            { k: 'po_number', l: 'PO Number', req: true },
+            { k: 'po_date', l: 'PO Date', t: 'date', req: true },
+            { k: 'mr_id', l: 'MR Reference' },
+            { k: 'vendor_id', l: 'Vendor ID / Name', req: true },
+            { k: 'material_summary', l: 'Material Summary', req: true },
+            { k: 'po_amount', l: 'Base Amount (INR)', t: 'number', req: true },
+            { k: 'gst_amount', l: 'GST Amount (INR)', t: 'number' },
+            { k: 'delivery_date', l: 'Expected Delivery Date', t: 'date' }
+          ]
+        },
+        {
+          label: 'Vendor Database', table: 'Vendor_Master', pk: 'vendor_id',
+          cols: ['vendor_id', 'vendor_name', 'category', 'gstin', 'payment_terms', 'phone', 'status'],
+          fields: [
+            { k: 'vendor_name', l: 'Vendor Name', req: true },
+            { k: 'category', l: 'Category (Steel/Cement/Electrical)', req: true },
+            { k: 'gstin', l: 'GSTIN' },
+            { k: 'pan', l: 'PAN' },
+            { k: 'payment_terms', l: 'Payment Terms' },
+            { k: 'contact_person', l: 'Contact Person' },
+            { k: 'phone', l: 'Phone' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'BLACKLISTED', 'INACTIVE'] }
+          ]
+        },
+        {
+          label: 'Contractor Database', table: 'Contractor_Master', pk: 'contractor_id',
+          cols: ['contractor_id', 'contractor_name', 'category', 'gstin', 'labour_licence_no', 'licence_expiry', 'status'],
+          fields: [
+            { k: 'contractor_name', l: 'Contractor Name', req: true },
+            { k: 'category', l: 'Trade / Category', req: true },
+            { k: 'gstin', l: 'GSTIN' },
+            { k: 'pan', l: 'PAN' },
+            { k: 'labour_licence_no', l: 'Labour Licence No.' },
+            { k: 'licence_expiry', l: 'Licence Expiry', t: 'date' },
+            { k: 'contact_person', l: 'Contact Person' },
+            { k: 'phone', l: 'Phone' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'INACTIVE'] }
+          ]
+        }
+      ]
+    },
+
+    STORES: {
+      title: 'Stores & Inventory Management',
+      tabs: [
+        {
+          label: 'Stock Ledger (Live)', table: 'STR_Stock_Ledger', pk: 'stk_id',
+          cols: ['stk_id', 'material_code', 'material_name', 'uom', 'inward_qty', 'issued_qty', 'current_stock', 'min_stock_level', 'stock_value'],
+          fields: [
+            { k: 'material_code', l: 'Material Code', req: true },
+            { k: 'material_name', l: 'Material Name', req: true },
+            { k: 'category', l: 'Category' },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'opening_qty', l: 'Opening Qty', t: 'number' },
+            { k: 'min_stock_level', l: 'Min Stock Alert Level', t: 'number' },
+            { k: 'unit_rate', l: 'Unit Rate (INR)', t: 'number' }
+          ]
+        },
+        {
+          label: 'GRN / Material Inward', table: 'STR_GRN_Inward', pk: 'grn_id',
+          cols: ['grn_id', 'grn_date', 'po_id', 'material_code', 'material_name', 'qty_received', 'uom', 'challan_no', 'qc_status'],
+          fields: [
+            { k: 'grn_date', l: 'GRN Date', t: 'date', req: true },
+            { k: 'po_id', l: 'PO Reference' },
+            { k: 'vendor_id', l: 'Vendor' },
+            { k: 'material_code', l: 'Material Code', req: true },
+            { k: 'material_name', l: 'Material Name', req: true },
+            { k: 'qty_received', l: 'Qty Received (auto-adds to Stock)', t: 'number', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'unit_rate', l: 'Unit Rate (INR)', t: 'number' },
+            { k: 'challan_no', l: 'Challan / DC No.', req: true },
+            { k: 'qc_status', l: 'QC Inspection', t: 'select', opts: ['ACCEPTED', 'PENDING', 'REJECTED'] }
+          ]
+        },
+        {
+          label: 'Material Issue & Return', table: 'STR_Material_Issue_Return', pk: 'mir_id',
+          cols: ['mir_id', 'txn_date', 'txn_type', 'material_code', 'material_name', 'qty', 'uom', 'contractor_or_dept'],
+          fields: [
+            { k: 'txn_date', l: 'Date', t: 'date', req: true },
+            { k: 'txn_type', l: 'Transaction Type', t: 'select', opts: ['ISSUE', 'RETURN'] },
+            { k: 'material_code', l: 'Material Code', req: true },
+            { k: 'material_name', l: 'Material Name', req: true },
+            { k: 'qty', l: 'Quantity (auto-updates Stock)', t: 'number', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'contractor_or_dept', l: 'Issued To / Returned By', req: true },
+            { k: 'activity_ref', l: 'Work Activity Ref' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Inter-Site Transfers', table: 'STR_InterSite_Transfers', pk: 'ist_id', workflow: true,
+          cols: ['ist_id', 'transfer_date', 'from_site_id', 'to_site_id', 'material_name', 'qty', 'uom', 'workflow_status'],
+          fields: [
+            { k: 'transfer_date', l: 'Transfer Date', t: 'date', req: true },
+            { k: 'from_site_id', l: 'From Site ID', req: true },
+            { k: 'to_site_id', l: 'To Site ID', req: true },
+            { k: 'material_code', l: 'Material Code', req: true },
+            { k: 'material_name', l: 'Material Name', req: true },
+            { k: 'qty', l: 'Quantity', t: 'number', req: true },
+            { k: 'uom', l: 'UOM', req: true },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    QC: {
+      title: 'Quality Control & Assurance',
+      tabs: [
+        {
+          label: 'Quality Inspections', table: 'QC_Inspections', pk: 'qci_id', workflow: true,
+          cols: ['qci_id', 'inspection_date', 'itp_id', 'inspection_type', 'location', 'result', 'workflow_status'],
+          fields: [
+            { k: 'inspection_date', l: 'Date', t: 'date', req: true },
+            { k: 'itp_id', l: 'ITP Ref' },
+            { k: 'inspection_type', l: 'Type', t: 'select', opts: ['MATERIAL_INWARD', 'PRE_POUR_CONCRETE', 'WELDING_NDT', 'FINISHING', 'CLIENT_WITNESS'] },
+            { k: 'location', l: 'Location', req: true },
+            { k: 'result', l: 'Result', t: 'select', opts: ['APPROVED', 'CONDITIONAL', 'REJECTED'] },
+            { k: 'client_witness', l: 'Client Witness Name' },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'NCR & CAPA', table: 'QC_NCR_CAPA', pk: 'ncr_id', workflow: true,
+          cols: ['ncr_id', 'ncr_date', 'severity', 'location', 'non_conformance', 'target_date', 'workflow_status'],
+          fields: [
+            { k: 'ncr_date', l: 'NCR Date', t: 'date', req: true },
+            { k: 'severity', l: 'Severity', t: 'select', opts: ['MINOR', 'MAJOR', 'CRITICAL'] },
+            { k: 'location', l: 'Location', req: true },
+            { k: 'non_conformance', l: 'Non-Conformance Description', t: 'textarea', req: true },
+            { k: 'root_cause', l: 'Root Cause', t: 'textarea' },
+            { k: 'corrective_action', l: 'Corrective Action', t: 'textarea' },
+            { k: 'target_date', l: 'Target Closure Date', t: 'date' }
+          ]
+        },
+        {
+          label: 'ITP & Checklists', table: 'QC_ITP_Checklists', pk: 'itp_id',
+          cols: ['itp_id', 'itp_code', 'discipline', 'activity_name', 'test_standard', 'hold_point', 'status'],
+          fields: [
+            { k: 'itp_code', l: 'ITP Code', req: true },
+            { k: 'discipline', l: 'Discipline', t: 'select', opts: ['CIVIL', 'STRUCTURAL', 'MECHANICAL', 'ELECTRICAL', 'PIPING'] },
+            { k: 'activity_name', l: 'Activity Name', req: true },
+            { k: 'test_standard', l: 'IS / ASTM Standard' },
+            { k: 'acceptance_criteria', l: 'Acceptance Criteria', t: 'textarea' },
+            { k: 'hold_point', l: 'Hold Point', t: 'select', opts: ['YES', 'WITNESS', 'REVIEW'] },
+            { k: 'status', l: 'Status', t: 'select', opts: ['ACTIVE', 'REVISED'] }
+          ]
+        },
+        {
+          label: 'Calibration & Test Certs', table: 'QC_Calibration_Tests', pk: 'cal_id',
+          cols: ['cal_id', 'record_type', 'instrument_or_material', 'cert_number', 'test_date', 'next_due_date', 'status'],
+          fields: [
+            { k: 'record_type', l: 'Type', t: 'select', opts: ['CALIBRATION', 'CUBE_TEST', 'STEEL_MTC', 'SOIL_TEST'] },
+            { k: 'instrument_or_material', l: 'Instrument / Material', req: true },
+            { k: 'cert_number', l: 'Certificate No.', req: true },
+            { k: 'test_date', l: 'Test / Cal Date', t: 'date', req: true },
+            { k: 'next_due_date', l: 'Next Due Date', t: 'date' },
+            { k: 'lab_name', l: 'NABL Lab Name' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['VALID', 'DUE_SOON', 'EXPIRED'] }
+          ]
+        }
+      ]
+    },
+
+    COMPL: {
+      title: 'Legal & Statutory Compliance (India)',
+      banner: 'Compliance Safeguard: Entering records tracks internal filings, licences, and renewal dates only. It does not constitute automated legal compliance certification.',
+      tabs: [
+        {
+          label: 'Site Licences & Validity', table: 'COMP_Site_Applicability', pk: 'csa_id',
+          cols: ['csa_id', 'act_name', 'state', 'licence_no', 'valid_from', 'expiry_date', 'tracking_status'],
+          fields: [
+            { k: 'act_name', l: 'Applicable Act / Licence', req: true },
+            { k: 'state', l: 'Indian State', req: true },
+            { k: 'responsible_user_id', l: 'Responsible User ID' },
+            { k: 'licence_no', l: 'Licence / Registration No.', req: true },
+            { k: 'valid_from', l: 'Valid From', t: 'date' },
+            { k: 'expiry_date', l: 'Expiry Date', t: 'date', req: true },
+            { k: 'tracking_status', l: 'Tracking Status', t: 'select', opts: ['ACTIVE_TRACKED', 'RENEWAL_IN_PROGRESS', 'EXPIRED', 'NOT_APPLICABLE'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Filings & Renewals', table: 'COMP_Filings_Renewals', pk: 'cfr_id',
+          cols: ['cfr_id', 'csa_id', 'period', 'due_date', 'submitted_date', 'challan_or_ref', 'submission_status'],
+          fields: [
+            { k: 'csa_id', l: 'Site Applicability ID', req: true },
+            { k: 'period', l: 'Filing Period (e.g. Dec-2026)', req: true },
+            { k: 'due_date', l: 'Statutory Due Date', t: 'date', req: true },
+            { k: 'submitted_date', l: 'Actual Submitted Date', t: 'date' },
+            { k: 'challan_or_ref', l: 'Challan / ARN / Ref No.' },
+            { k: 'evidence_doc_id', l: 'DMS Evidence Doc ID' },
+            { k: 'submission_status', l: 'Submission Status', t: 'select', opts: ['PENDING', 'SUBMITTED', 'VERIFIED', 'OVERDUE'] },
+            { k: 'remarks', l: 'Remarks', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Master Statutory Register', table: 'COMP_Master_Register', pk: 'cm_id',
+          cols: ['cm_id', 'act_name', 'category', 'jurisdiction', 'state', 'frequency'],
+          fields: [
+            { k: 'act_name', l: 'Act / Regulation Name', req: true },
+            { k: 'category', l: 'Category', t: 'select', opts: ['Labour', 'Taxation', 'Construction', 'HSE/Env', 'Vehicle'] },
+            { k: 'jurisdiction', l: 'Jurisdiction', t: 'select', opts: ['Central', 'State', 'Central/State'] },
+            { k: 'state', l: 'State (or ALL)', req: true },
+            { k: 'frequency', l: 'Frequency', t: 'select', opts: ['Monthly', 'Quarterly', 'Half-Yearly', 'Annual', 'Event-Based'] },
+            { k: 'description', l: 'Requirement Summary', t: 'textarea' }
+          ]
+        },
+        {
+          label: 'Compliance Audits', table: 'COMP_Audit_Log', pk: 'caud_id',
+          cols: ['caud_id', 'audit_date', 'auditor_name', 'scope', 'status'],
+          fields: [
+            { k: 'audit_date', l: 'Audit Date', t: 'date', req: true },
+            { k: 'auditor_name', l: 'Auditor / Inspector Name', req: true },
+            { k: 'scope', l: 'Audit Scope', req: true },
+            { k: 'findings', l: 'Findings / Observations', t: 'textarea' },
+            { k: 'corrective_action', l: 'Corrective Action Plan', t: 'textarea' },
+            { k: 'status', l: 'Status', t: 'select', opts: ['OPEN', 'ACTION_IN_PROGRESS', 'CLOSED'] }
+          ]
+        }
+      ]
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+   * 3. API CLIENT & HELPERS
+   * -------------------------------------------------------------------------- */
+  async function apiCall(action, payload = {}, requireAuth = true) {
+    let token = '';
+    if (requireAuth) {
+      const currentUser = auth.currentUser;
+      if (!currentUser) throw new Error('Not authenticated. Please sign in.');
+      token = await currentUser.getIdToken();
+    }
+    const res = await fetch(GAS_WEBAPP_URL, {
       method: 'POST',
       redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action,
-        token,
-        requestId: crypto.randomUUID(),
-        context: STATE.activeContext,
-        payload
-      })
+      body: JSON.stringify({ action, token, requestId: crypto.randomUUID(), context: STATE.activeContext, payload })
     });
-
     const json = await res.json();
-    if (!json.success) {
-      throw new Error(json.message || 'Server error (' + (json.code || 'ERR') + ')');
-    }
+    if (!json.success) throw new Error(json.message || 'Server error (' + (json.code || 'ERR') + ')');
     return json;
   }
 
-  /* --------------------------------------------------------------------------
-   * 3. UI HELPERS (TOAST, MODAL, ESCAPE)
-   * -------------------------------------------------------------------------- */
   function toast(msg, isError = false) {
     const el = document.getElementById('toast');
     el.textContent = msg;
@@ -393,75 +1188,63 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function fmtInr(n) {
+    return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+
+  function statusBadge(val) {
+    const v = String(val || '').toUpperCase();
+    const cls = ['ACTIVE', 'APPROVED', 'COMPLETED', 'PASSED', 'PAID', 'RESOLVED', 'COMPLIANT', 'VALID', 'CLEARED', 'VERIFIED'].includes(v)
+      ? 'badge-active'
+      : (['INACTIVE', 'REJECTED', 'SUSPENDED', 'DEACTIVATED', 'CRITICAL', 'EXPIRED', 'OVERDUE', 'DELAYED'].includes(v)
+        ? 'badge-inactive'
+        : (['DRAFT', 'OPEN', 'INFO'].includes(v) ? 'badge-draft' : 'badge-warn'));
+    return `<span class="badge ${cls}">${esc(v || '-')}</span>`;
+  }
+
   function openModal(title, bodyHtml, footerHtml = '') {
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('modalBody').innerHTML = bodyHtml;
     document.getElementById('modalFooter').innerHTML = footerHtml;
     document.getElementById('modalBackdrop').classList.add('open');
   }
-
-  function closeModal() {
-    document.getElementById('modalBackdrop').classList.remove('open');
-  }
+  function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
   document.getElementById('modalCloseBtn').onclick = closeModal;
 
   /* --------------------------------------------------------------------------
-   * 4. AUTHENTICATION & SESSION BOOTSTRAP
+   * 4. PUBLIC BRANDING (LOGO ON LOGIN SCREEN) & AUTH FLOW
    * -------------------------------------------------------------------------- */
-  function updateApiHint() {
-    document.getElementById('apiStatusHint').textContent = STATE.gasUrl
-      ? 'Connected API: ' + STATE.gasUrl
-      : 'Backend API URL not set yet.';
+  async function loadPublicBranding() {
+    try {
+      const res = await apiCall('org.publicBranding', {}, false);
+      if (res.data) {
+        if (res.data.org_name) document.getElementById('loginOrgTitle').textContent = res.data.org_name;
+        if (res.data.logo_url) {
+          const img = document.getElementById('loginLogoImg');
+          img.src = res.data.logo_url;
+          img.style.display = 'block';
+        }
+      }
+    } catch (e) {}
   }
-  updateApiHint();
-
-  document.getElementById('apiConfigBtn').onclick = () => {
-    openModal('Configure Backend GAS Web App URL', `
-      <div class="field">
-        <label>Google Apps Script Web App URL (/exec)</label>
-        <input id="gasUrlInput" class="input" type="url" value="${esc(STATE.gasUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <p style="font-size:12px; color:var(--text-muted);">Deploy <code>code.gs</code> as a Web App (Execute as: Me, Access: Anyone) and paste the <code>/exec</code> URL here.</p>
-    `, `<button class="btn btn-primary" id="saveGasUrlBtn">Save URL</button>`);
-    document.getElementById('saveGasUrlBtn').onclick = () => {
-      const val = document.getElementById('gasUrlInput').value.trim();
-      if (!val.startsWith('https://')) return toast('Please enter a valid HTTPS URL', true);
-      STATE.gasUrl = val;
-      localStorage.setItem('ERP_GAS_URL', val);
-      updateApiHint();
-      closeModal();
-      toast('Backend URL saved');
-    };
-  };
+  loadPublicBranding();
 
   document.getElementById('loginForm').onsubmit = async (e) => {
     e.preventDefault();
-    if (!STATE.gasUrl) return toast('Please set Backend API URL first', true);
     const btn = document.getElementById('loginBtn');
-    btn.disabled = true;
-    btn.textContent = 'Signing in...';
+    btn.disabled = true; btn.textContent = 'Signing in...';
     try {
-      const email = document.getElementById('loginEmail').value.trim();
-      const pwd = document.getElementById('loginPassword').value;
-      await signInWithEmailAndPassword(auth, email, pwd);
+      await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value);
       await initSession();
-    } catch (err) {
-      toast(err.message, true);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Sign In';
-    }
+    } catch (err) { toast(err.message, true); }
+    finally { btn.disabled = false; btn.textContent = 'Sign In'; }
   };
 
   document.getElementById('forgotPwdBtn').onclick = async () => {
     const email = document.getElementById('loginEmail').value.trim();
-    if (!email) return toast('Enter your email address first', true);
-    try {
-      await sendPasswordResetEmail(auth, email);
-      toast('Password reset link sent to ' + email);
-    } catch (err) {
-      toast(err.message, true);
-    }
+    if (!email) return toast('Enter your corporate email first', true);
+    try { await sendPasswordResetEmail(auth, email); toast('Password reset link sent to ' + email); }
+    catch (err) { toast(err.message, true); }
   };
 
   document.getElementById('logoutBtn').onclick = async () => {
@@ -473,7 +1256,7 @@
   };
 
   onAuthStateChanged(auth, async (user) => {
-    if (user && STATE.gasUrl && !STATE.session) {
+    if (user && !STATE.session) {
       try { await initSession(); } catch (e) { toast(e.message, true); }
     }
   });
@@ -484,62 +1267,67 @@
     });
     STATE.session = res.data;
     STATE.activeContext = res.data.activeContext;
-
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('appShell').classList.remove('hidden');
     renderShell();
-    navigate('dashboard');
+    navigate(STATE.activeRoute || 'dashboard');
   }
 
   /* --------------------------------------------------------------------------
-   * 5. SHELL, CONTEXT SWITCHER & DYNAMIC NAVIGATION
+   * 5. SHELL, LOGO, CONTEXT SWITCHER & DYNAMIC NAVIGATION
    * -------------------------------------------------------------------------- */
   function renderShell() {
     const s = STATE.session;
-    document.getElementById('sidebarOrgName').textContent = (s.organisation && s.organisation.org_name) || 'Construction ERP';
+    const org = s.organisation || {};
+    document.getElementById('sidebarOrgName').textContent = org.org_name || 'Construction ERP';
+    const sideLogo = document.getElementById('sidebarLogoImg');
+    if (org.logo_url) { sideLogo.src = org.logo_url; sideLogo.style.display = 'block'; }
+    else { sideLogo.style.display = 'none'; }
+
     document.getElementById('topUserName').textContent = s.user.full_name;
     document.getElementById('topUserRole').textContent = (s.role ? s.role.role_name : '') + ' (L' + s.user.hierarchy_level + ')';
 
-    // Context Dropdowns
     const prjSel = document.getElementById('ctxProjectSelect');
     prjSel.innerHTML = '<option value="">All Authorised Projects</option>' +
       s.projects.map(p => `<option value="${esc(p.project_id)}" ${p.project_id === STATE.activeContext.projectId ? 'selected' : ''}>${esc(p.project_code)} — ${esc(p.project_name)}</option>`).join('');
 
-    const refreshSitesDropdown = () => {
-      const pid = STATE.activeContext.projectId;
-      const filteredSites = pid ? s.sites.filter(st => st.project_id === pid) : s.sites;
-      const siteSel = document.getElementById('ctxSiteSelect');
-      siteSel.innerHTML = '<option value="">All Authorised Sites</option>' +
-        filteredSites.map(st => `<option value="${esc(st.site_id)}" ${st.site_id === STATE.activeContext.siteId ? 'selected' : ''}>${esc(st.site_code)} — ${esc(st.site_name)}</option>`).join('');
-    };
-    refreshSitesDropdown();
+    const pid = STATE.activeContext.projectId;
+    const filteredSites = pid ? s.sites.filter(st => st.project_id === pid) : s.sites;
+    const siteSel = document.getElementById('ctxSiteSelect');
+    siteSel.innerHTML = '<option value="">All Authorised Sites</option>' +
+      filteredSites.map(st => `<option value="${esc(st.site_id)}" ${st.site_id === STATE.activeContext.siteId ? 'selected' : ''}>${esc(st.site_code)} — ${esc(st.site_name)}</option>`).join('');
 
-    prjSel.onchange = async () => {
-      STATE.activeContext.projectId = prjSel.value;
-      STATE.activeContext.siteId = '';
-      await initSession();
-    };
-    document.getElementById('ctxSiteSelect').onchange = async (e) => {
-      STATE.activeContext.siteId = e.target.value;
-      await initSession();
-    };
-
+    prjSel.onchange = async () => { STATE.activeContext.projectId = prjSel.value; STATE.activeContext.siteId = ''; await initSession(); };
+    siteSel.onchange = async () => { STATE.activeContext.siteId = siteSel.value; await initSession(); };
+    document.getElementById('notifBellBtn').onclick = () => navigate('notifications');
     renderSidebar();
   }
 
   function renderSidebar() {
     const mods = STATE.session.effectiveModules;
-    const adminEnabled = mods.ADMIN && mods.ADMIN.enabled;
+    const isOn = (code) => mods[code] && mods[code].enabled;
 
     let html = `
-      <div class="nav-group">Core Workspace</div>
-      <button class="nav-item ${STATE.activeRoute === 'dashboard' ? 'active' : ''}" data-route="dashboard">Foundation Dashboard</button>
+      <div class="nav-group">Executive & Workflows</div>
+      <button class="nav-item ${STATE.activeRoute === 'dashboard' ? 'active' : ''}" data-route="dashboard">Management Dashboard</button>
+      <button class="nav-item ${STATE.activeRoute === 'approvals' ? 'active' : ''}" data-route="approvals">Approval Inbox</button>
+      ${isOn('DMS') ? `<button class="nav-item ${STATE.activeRoute === 'dms' ? 'active' : ''}" data-route="dms">Document Repository (DMS)</button>` : ''}
+      ${isOn('REPORT') ? `<button class="nav-item ${STATE.activeRoute === 'reports' ? 'active' : ''}" data-route="reports">Reporting & Download Centre</button>` : ''}
     `;
 
-    if (adminEnabled) {
+    const deptCodes = ['PM', 'OPS', 'BILL', 'HSE', 'HR', 'LOG', 'FAC', 'FIN', 'PROC', 'STORES', 'QC', 'COMPL'];
+    const activeDepts = deptCodes.filter(isOn);
+    if (activeDepts.length) {
+      html += `<div class="nav-group">Departmental Modules</div>`;
+      activeDepts.forEach(code => {
+        html += `<button class="nav-item ${STATE.activeRoute === 'dept_' + code ? 'active' : ''}" data-route="dept_${code}">${esc(mods[code].module_name)}</button>`;
+      });
+    }
+
+    if (isOn('ADMIN')) {
       html += `
         <div class="nav-group">Enterprise Administration</div>
-        <button class="nav-item ${STATE.activeRoute === 'org' ? 'active' : ''}" data-route="org">Organisation & Lookups</button>
+        <button class="nav-item ${STATE.activeRoute === 'org' ? 'active' : ''}" data-route="org">Organisation, Logo & Lookups</button>
         <button class="nav-item ${STATE.activeRoute === 'projects' ? 'active' : ''}" data-route="projects">Projects & Sites</button>
         <button class="nav-item ${STATE.activeRoute === 'depts' ? 'active' : ''}" data-route="depts">Departments & Hierarchy</button>
         <button class="nav-item ${STATE.activeRoute === 'users' ? 'active' : ''}" data-route="users">User Management</button>
@@ -548,97 +1336,542 @@
       `;
     }
 
-    // Dynamic Module Preview for Phase 2-5 modules that are currently enabled in this scope
-    const upcoming = Object.values(mods).filter(m => m.phase > 1 && m.enabled).sort((a,b) => a.display_order - b.display_order);
-    if (upcoming.length > 0) {
-      html += `<div class="nav-group">Authorised Modules (Phases 2–5)</div>`;
-      upcoming.forEach(m => {
-        html += `<button class="nav-item ${STATE.activeRoute === 'mod_' + m.module_code ? 'active' : ''}" data-route="mod_${esc(m.module_code)}">
-          <span>${esc(m.module_name)}</span><span class="nav-pill">P${m.phase}</span>
-        </button>`;
-      });
-    }
-
     const nav = document.getElementById('navContainer');
     nav.innerHTML = html;
-    nav.querySelectorAll('.nav-item').forEach(btn => {
-      btn.onclick = () => {
+    nav.querySelectorAll('.nav-item').forEach(b => {
+      b.onclick = () => {
         document.getElementById('sidebar').classList.remove('open');
-        navigate(btn.dataset.route);
+        STATE.activeSubTab = 0;
+        navigate(b.dataset.route);
       };
     });
   }
 
-  document.getElementById('menuToggleBtn').onclick = () => {
-    document.getElementById('sidebar').classList.toggle('open');
-  };
+  document.getElementById('menuToggleBtn').onclick = () => document.getElementById('sidebar').classList.toggle('open');
 
   function navigate(route) {
     STATE.activeRoute = route;
     renderSidebar();
-    const mc = document.getElementById('mainContent');
-    mc.innerHTML = '<div class="card">Loading...</div>';
+    document.getElementById('mainContent').innerHTML = '<div class="card">Loading...</div>';
 
     if (route === 'dashboard') return renderDashboard();
+    if (route === 'approvals') return renderApprovals();
+    if (route === 'notifications') return renderNotifications();
+    if (route === 'dms') return renderDMS();
+    if (route === 'reports') return renderReports();
     if (route === 'org') return renderOrganisation();
     if (route === 'projects') return renderProjectsAndSites();
     if (route === 'depts') return renderDeptsAndRoles();
     if (route === 'users') return renderUsers();
     if (route === 'modules') return renderDynamicModules();
     if (route === 'audit') return renderAuditLogs();
-    if (route.startsWith('mod_')) return renderPhasePlaceholder(route.replace('mod_', ''));
+    if (route.startsWith('dept_')) return renderDeptModule(route.replace('dept_', ''));
   }
 
   /* --------------------------------------------------------------------------
-   * 6. PHASE 1 WORKSPACE VIEWS
+   * 6. EXECUTIVE MANAGEMENT DASHBOARD (SVG CHARTS + LIVE KPIs)
    * -------------------------------------------------------------------------- */
+  function svgBarChart(title, items, isCurrency = false) {
+    if (!items || !items.length) return `<div class="card"><h3 style="margin-top:0;">${esc(title)}</h3><p style="color:var(--text-muted);">No records yet for this scope.</p></div>`;
+    const max = Math.max(...items.map(i => Number(i.value) || 0), 1);
+    const bars = items.slice(0, 8).map(i => {
+      const pct = Math.max(4, Math.round((Number(i.value) / max) * 100));
+      const valText = isCurrency ? fmtInr(i.value) : String(i.value);
+      return `<div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+          <span>${esc(i.label)}</span><strong>${esc(valText)}</strong>
+        </div>
+        <div style="height:10px; background:#e2e8f0; border-radius:6px; overflow:hidden;">
+          <div style="height:100%; width:${pct}%; background:var(--primary); border-radius:6px;"></div>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="card"><h3 style="margin-top:0;">${esc(title)}</h3>${bars}</div>`;
+  }
+
   async function renderDashboard() {
     try {
       const res = await apiCall('dashboard.summary');
-      const { kpis, recentActivity } = res.data;
+      const { kpis, charts, pendingApprovals, recentActivity } = res.data;
+      const badge = document.getElementById('notifBadge');
+      if (kpis.unreadNotifications > 0) { badge.textContent = kpis.unreadNotifications; badge.classList.remove('hidden'); }
+      else { badge.classList.add('hidden'); }
+
       document.getElementById('mainContent').innerHTML = `
-        <div class="page-header"><h2>Enterprise Foundation Dashboard</h2></div>
+        <div class="page-header"><h2>Central Management Dashboard</h2></div>
         <div class="kpi-grid">
-          <div class="card"><div class="kpi-label">Active Projects</div><div class="kpi-val">${kpis.activeProjects}</div></div>
-          <div class="card"><div class="kpi-label">Active Sites</div><div class="kpi-val">${kpis.activeSites}</div></div>
-          <div class="card"><div class="kpi-label">Active Users</div><div class="kpi-val">${kpis.activeUsers}</div></div>
-          <div class="card"><div class="kpi-label">Departments</div><div class="kpi-val">${kpis.totalDepartments}</div></div>
-          <div class="card"><div class="kpi-label">Enabled Modules</div><div class="kpi-val">${kpis.enabledModules}</div></div>
+          <div class="card"><div class="kpi-label">Active Projects / Sites</div><div class="kpi-val">${kpis.activeProjects} / ${kpis.activeSites}</div></div>
+          <div class="card"><div class="kpi-label">DPRs / Recent Manpower</div><div class="kpi-val">${kpis.dprCount} / ${kpis.recentManpower}</div></div>
+          <div class="card"><div class="kpi-label">Total RA Billed</div><div class="kpi-val success">${fmtInr(kpis.totalBilledInr)}</div></div>
+          <div class="card"><div class="kpi-label">Site Expenses</div><div class="kpi-val">${fmtInr(kpis.totalExpensesInr)}</div></div>
+          <div class="card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val warn">${kpis.pendingApprovals}</div></div>
+          <div class="card"><div class="kpi-label">Open Safety Obs</div><div class="kpi-val danger">${kpis.openSafetyObs}</div></div>
+          <div class="card"><div class="kpi-label">Low Stock Items</div><div class="kpi-val warn">${kpis.lowStockCount}</div></div>
+          <div class="card"><div class="kpi-label">Compliance Expiring (30d)</div><div class="kpi-val danger">${kpis.expiringCompliance}</div></div>
         </div>
+
+        <div class="two-col">
+          ${svgBarChart('Monthly RA Billing Trend', charts.raByMonth, true)}
+          ${svgBarChart('Site Expenses by Category', charts.expenseByCategory, true)}
+          ${svgBarChart('HSE Observations by Severity', charts.hseBySeverity, false)}
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="page-header" style="margin-bottom:10px;">
+            <h3 style="margin:0;">Pending Approvals (${pendingApprovals.length})</h3>
+            <button class="btn btn-primary btn-sm" id="goApprovalsBtn">Open Approval Inbox</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Record ID</th><th>Module</th><th>Type</th><th>Summary</th><th>Status</th></tr></thead>
+              <tbody>
+                ${pendingApprovals.length ? pendingApprovals.map(p => `<tr>
+                  <td><strong>${esc(p.record_id)}</strong></td><td>${esc(p.module_code)}</td><td>${esc(p.doc_type)}</td>
+                  <td>${esc(p.summary)}</td><td>${statusBadge(p.workflow_status)}</td>
+                </tr>`).join('') : '<tr><td colspan="5">No pending approvals.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="card">
-          <h3 style="margin-top:0;">Recent System Activity</h3>
+          <h3 style="margin-top:0;">Recent Enterprise Activity</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Module</th><th>Summary</th></tr></thead>
               <tbody>
-                ${recentActivity.length ? recentActivity.map(l => `
-                  <tr>
-                    <td>${esc(String(l.timestamp).slice(0,19).replace('T',' '))}</td>
-                    <td>${esc(l.user_id)}</td>
-                    <td><span class="badge badge-warn">${esc(l.action_type)}</span></td>
-                    <td>${esc(l.module_code)}</td>
-                    <td>${esc(l.summary)}</td>
-                  </tr>
-                `).join('') : '<tr><td colspan="5">No activity recorded yet.</td></tr>'}
+                ${recentActivity.map(l => `<tr><td>${esc(String(l.timestamp).slice(0,19).replace('T',' '))}</td><td>${esc(l.user_id)}</td><td>${statusBadge(l.action_type)}</td><td>${esc(l.module_code)}</td><td>${esc(l.summary)}</td></tr>`).join('')}
               </tbody>
             </table>
           </div>
         </div>
       `;
+      document.getElementById('goApprovalsBtn').onclick = () => navigate('approvals');
     } catch (e) { toast(e.message, true); }
   }
 
+  /* --------------------------------------------------------------------------
+   * 7. GENERIC DEPARTMENTAL MODULE ENGINE (ALL 12 MODULES)
+   * -------------------------------------------------------------------------- */
+  async function renderDeptModule(modCode) {
+    const spec = MODULE_SPECS[modCode];
+    const modPerms = (STATE.session.effectiveModules[modCode] || {}).permissions || {};
+    const tab = spec.tabs[STATE.activeSubTab] || spec.tabs[0];
+
+    try {
+      const res = await apiCall('entity.list', { table: tab.table, pagination: { page: 1, pageSize: 100 } });
+      const rows = res.data.items;
+
+      document.getElementById('mainContent').innerHTML = `
+        <div class="page-header">
+          <h2>${esc(spec.title)}</h2>
+          ${(STATE.session.isSuperAdmin || modPerms.add) ? `<button id="addRecBtn" class="btn btn-primary btn-sm">+ New ${esc(tab.label)}</button>` : ''}
+        </div>
+        ${spec.banner ? `<div class="notice-banner">${esc(spec.banner)}</div>` : ''}
+        <div class="tabs">
+          ${spec.tabs.map((t, i) => `<button class="tab-btn ${i === STATE.activeSubTab ? 'active' : ''}" data-idx="${i}">${esc(t.label)}</button>`).join('')}
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <input id="modSearch" class="input" style="max-width:300px;" placeholder="Search ${esc(tab.label)}..." />
+            <span style="font-size:12px; color:var(--text-muted);">${rows.length} record(s)</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${tab.cols.map(c => `<th>${esc(c.replace(/_/g, ' '))}</th>`).join('')}<th>Actions</th></tr></thead>
+              <tbody id="modTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const paintRows = (filterText = '') => {
+        const q = filterText.toLowerCase();
+        const visible = q ? rows.filter(r => JSON.stringify(r).toLowerCase().includes(q)) : rows;
+        document.getElementById('modTableBody').innerHTML = visible.length ? visible.map(r => `
+          <tr>
+            ${tab.cols.map(c => {
+              const val = r[c];
+              if (c.includes('status') || c === 'severity' || c === 'result') return `<td>${statusBadge(val)}</td>`;
+              if (c.includes('amount') || c.includes('payable') || c.includes('value') || c.includes('inr') || c.includes('due')) return `<td>${fmtInr(val)}</td>`;
+              return `<td>${esc(val)}</td>`;
+            }).join('')}
+            <td style="white-space:nowrap;">
+              ${r.lock_status !== 'LOCKED' && (STATE.session.isSuperAdmin || modPerms.edit) ? `<button class="btn btn-secondary btn-sm edit-rec" data-id="${esc(r[tab.pk])}">Edit</button>` : ''}
+              ${tab.workflow && (r.workflow_status === 'DRAFT' || r.workflow_status === 'RETURNED_FOR_CORRECTION') ? `<button class="btn btn-primary btn-sm sub-rec" data-id="${esc(r[tab.pk])}">Submit</button>` : ''}
+              ${r.lock_status === 'LOCKED' ? '<span class="badge badge-active">LOCKED</span>' : ''}
+            </td>
+          </tr>
+        `).join('') : `<tr><td colspan="${tab.cols.length + 1}">No records found.</td></tr>`;
+
+        document.querySelectorAll('.edit-rec').forEach(b => b.onclick = () => openEntityModal(tab, rows.find(x => x[tab.pk] === b.dataset.id), modCode));
+        document.querySelectorAll('.sub-rec').forEach(b => b.onclick = async () => {
+          try {
+            await apiCall('workflow.submit', { table: tab.table, id: b.dataset.id, remarks: 'Submitted via portal' });
+            toast('Submitted for approval');
+            renderDeptModule(modCode);
+          } catch (err) { toast(err.message, true); }
+        });
+      };
+
+      paintRows();
+      document.getElementById('modSearch').oninput = (e) => paintRows(e.target.value);
+      document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => { STATE.activeSubTab = Number(b.dataset.idx); renderDeptModule(modCode); });
+      const addBtn = document.getElementById('addRecBtn');
+      if (addBtn) addBtn.onclick = () => openEntityModal(tab, {}, modCode);
+    } catch (e) { toast(e.message, true); }
+  }
+
+  function openEntityModal(tab, rec, modCode) {
+    const isEdit = !!rec[tab.pk];
+    const formHtml = `<div class="form-grid">${tab.fields.map(f => {
+      const val = rec[f.k] !== undefined ? rec[f.k] : '';
+      if (f.t === 'select') {
+        return `<div class="field"><label>${esc(f.l)}</label>
+          <select id="f_${f.k}" class="select">${f.opts.map(o => `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>
+        </div>`;
+      }
+      if (f.t === 'textarea') {
+        return `<div class="field" style="grid-column:1/-1;"><label>${esc(f.l)}</label><textarea id="f_${f.k}" class="textarea">${esc(val)}</textarea></div>`;
+      }
+      return `<div class="field"><label>${esc(f.l)}</label><input id="f_${f.k}" type="${f.t || 'text'}" class="input" value="${esc(val)}" ${f.req ? 'required' : ''} /></div>`;
+    }).join('')}</div>`;
+
+    openModal((isEdit ? 'Edit ' : 'New ') + tab.label, formHtml, `<button id="saveEntityBtn" class="btn btn-primary">Save Record</button>`);
+    document.getElementById('saveEntityBtn').onclick = async () => {
+      const payload = isEdit ? { [tab.pk]: rec[tab.pk], version: rec.version } : {};
+      for (const f of tab.fields) {
+        const v = document.getElementById('f_' + f.k).value;
+        if (f.req && !String(v).trim()) return toast(f.l + ' is required', true);
+        payload[f.k] = f.t === 'number' ? (v === '' ? 0 : Number(v)) : v;
+      }
+      try {
+        await apiCall('entity.save', { table: tab.table, record: payload });
+        closeModal(); toast('Record saved'); renderDeptModule(modCode);
+      } catch (err) { toast(err.message, true); }
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+   * 8. APPROVAL INBOX & WORKFLOW HISTORY (Phase 5)
+   * -------------------------------------------------------------------------- */
+  async function renderApprovals() {
+    try {
+      const [pendRes, histRes] = await Promise.all([apiCall('workflow.pending'), apiCall('workflow.history')]);
+      const pending = pendRes.data || [];
+      const history = histRes.data.items || [];
+
+      document.getElementById('mainContent').innerHTML = `
+        <div class="page-header"><h2>Paperless Approval Inbox</h2></div>
+        <div class="card" style="margin-bottom:18px;">
+          <h3 style="margin-top:0;">Pending Approvals (${pending.length})</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Record ID</th><th>Module / Type</th><th>Step</th><th>Summary</th><th>Submitted By</th><th>Action</th></tr></thead>
+              <tbody>
+                ${pending.length ? pending.map(p => `<tr>
+                  <td><strong>${esc(p.record_id)}</strong></td>
+                  <td>${esc(p.module_code)} / ${esc(p.doc_type)}</td>
+                  <td>Step ${esc(p.current_step)}</td>
+                  <td>${esc(p.summary)}</td>
+                  <td>${esc(p.created_by)}</td>
+                  <td style="white-space:nowrap;">
+                    <button class="btn btn-success btn-sm wf-act" data-t="${esc(p.table_name)}" data-id="${esc(p.record_id)}" data-d="APPROVE">Approve</button>
+                    <button class="btn btn-warn btn-sm wf-act" data-t="${esc(p.table_name)}" data-id="${esc(p.record_id)}" data-d="RETURN_FOR_CORRECTION">Return</button>
+                    <button class="btn btn-danger btn-sm wf-act" data-t="${esc(p.table_name)}" data-id="${esc(p.record_id)}" data-d="REJECT">Reject</button>
+                  </td>
+                </tr>`).join('') : '<tr><td colspan="6">All caught up! No pending approvals.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Digital Approval History & Signatures</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Record</th><th>Action</th><th>Actor</th><th>Remarks</th><th>Digital Hash</th></tr></thead>
+              <tbody>
+                ${history.map(h => `<tr>
+                  <td>${esc(String(h.action_at).slice(0,19).replace('T',' '))}</td>
+                  <td><strong>${esc(h.record_id)}</strong></td><td>${statusBadge(h.action)}</td>
+                  <td>${esc(h.actor_name)}</td><td>${esc(h.remarks)}</td>
+                  <td><code style="font-size:10px;">${esc(String(h.payload_hash).slice(0,12))}…</code></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.wf-act').forEach(b => {
+        b.onclick = () => {
+          const decision = b.dataset.d;
+          openModal(decision + ' — ' + b.dataset.id, `
+            <div class="field"><label>Remarks ${decision !== 'APPROVE' ? '(Mandatory)' : '(Optional)'}</label>
+              <textarea id="wfRemarks" class="textarea" placeholder="Enter approval / correction remarks..."></textarea>
+            </div>
+          `, `<button id="confirmWfBtn" class="btn btn-primary">Confirm ${esc(decision)}</button>`);
+          document.getElementById('confirmWfBtn').onclick = async () => {
+            try {
+              await apiCall('workflow.act', {
+                table: b.dataset.t, id: b.dataset.id, decision,
+                remarks: document.getElementById('wfRemarks').value
+              });
+              closeModal(); toast('Workflow updated'); renderApprovals();
+            } catch (err) { toast(err.message, true); }
+          };
+        };
+      });
+    } catch (e) { toast(e.message, true); }
+  }
+
+  /* --------------------------------------------------------------------------
+   * 9. DOCUMENT MANAGEMENT SYSTEM (GOOGLE DRIVE)
+   * -------------------------------------------------------------------------- */
+  async function renderDMS() {
+    try {
+      const res = await apiCall('dms.list', { pagination: { page: 1, pageSize: 100 } });
+      const docs = res.data.items;
+
+      document.getElementById('mainContent').innerHTML = `
+        <div class="page-header">
+          <h2>Central Document Repository (Google Drive)</h2>
+          <button id="uploadDocBtn" class="btn btn-primary btn-sm">+ Upload Document</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Doc No.</th><th>Version</th><th>Category</th><th>File Name</th><th>Module</th><th>Expiry</th><th>Download</th></tr></thead>
+              <tbody>
+                ${docs.length ? docs.map(d => `<tr>
+                  <td><strong>${esc(d.doc_number)}</strong></td><td>v${esc(d.version_no)}</td>
+                  <td>${esc(d.category)}</td><td>${esc(d.file_name)}</td><td>${esc(d.module_code)}</td>
+                  <td>${esc(d.expiry_date || '-')}</td>
+                  <td><button class="btn btn-secondary btn-sm dl-doc" data-id="${esc(d.doc_id)}">Download</button></td>
+                </tr>`).join('') : '<tr><td colspan="7">No documents uploaded yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('uploadDocBtn').onclick = () => {
+        openModal('Upload Document to Drive', `
+          <div class="form-grid">
+            <div class="field"><label>Category</label>
+              <select id="dCat" class="select">
+                <option>Contract / Work Order</option><option>Drawing</option><option>DPR / Site Photo</option>
+                <option>Billing / Invoice</option><option>HSE / Safety</option><option>Statutory Certificate</option><option>Quality / Test Cert</option>
+              </select>
+            </div>
+            <div class="field"><label>Module</label>
+              <select id="dMod" class="select"><option>DMS</option><option>PM</option><option>OPS</option><option>BILL</option><option>HSE</option><option>HR</option><option>COMPL</option><option>QC</option></select>
+            </div>
+            <div class="field"><label>Doc Number (leave blank for new, or reuse for v2+)</label><input id="dNum" class="input" placeholder="Optional for new version" /></div>
+            <div class="field"><label>Expiry Date (if applicable)</label><input id="dExp" type="date" class="input" /></div>
+            <div class="field" style="grid-column:1/-1;"><label>Select File (Max 8 MB)</label><input id="dFile" type="file" class="input" required /></div>
+          </div>
+        `, `<button id="doUploadBtn" class="btn btn-primary">Upload to Drive</button>`);
+
+        document.getElementById('doUploadBtn').onclick = async () => {
+          const file = document.getElementById('dFile').files[0];
+          if (!file) return toast('Please choose a file', true);
+          if (file.size > 8 * 1024 * 1024) return toast('File exceeds 8 MB limit', true);
+          const btn = document.getElementById('doUploadBtn');
+          btn.disabled = true; btn.textContent = 'Uploading...';
+          const reader = new FileReader();
+          reader.onload = async () => {
+            try {
+              const base64 = reader.result.split(',')[1];
+              await apiCall('dms.upload', {
+                file_name: file.name, mime_type: file.type || 'application/octet-stream',
+                base64_data: base64, category: document.getElementById('dCat').value,
+                module_code: document.getElementById('dMod').value,
+                doc_number: document.getElementById('dNum').value.trim(),
+                expiry_date: document.getElementById('dExp').value
+              });
+              closeModal(); toast('Uploaded to Google Drive'); renderDMS();
+            } catch (err) { toast(err.message, true); btn.disabled = false; btn.textContent = 'Upload to Drive'; }
+          };
+          reader.readAsDataURL(file);
+        };
+      };
+
+      document.querySelectorAll('.dl-doc').forEach(b => {
+        b.onclick = async () => {
+          try {
+            toast('Fetching file...');
+            const r = await apiCall('dms.download', { doc_id: b.dataset.id });
+            const link = document.createElement('a');
+            link.href = 'data:' + r.data.mime_type + ';base64,' + r.data.base64_data;
+            link.download = r.data.file_name;
+            link.click();
+          } catch (err) { toast(err.message, true); }
+        };
+      });
+    } catch (e) { toast(e.message, true); }
+  }
+
+  /* --------------------------------------------------------------------------
+   * 10. REPORTING & DOWNLOAD CENTRE (CORPORATE EXCEL & PRINTABLE PDF)
+   * -------------------------------------------------------------------------- */
+  function renderReports() {
+    const reportOptions = [
+      ['OPS_DPR_Header', 'Daily Progress Reports (DPR)'],
+      ['BILL_RA_Header', 'Monthly RA Billing Statements'],
+      ['BILL_BOQ_Master', 'BOQ & Execution Progress'],
+      ['BILL_Measurement_Book', 'Measurement Book (MB) Register'],
+      ['HSE_Observations_CAPA', 'HSE Safety Observations & CAPA'],
+      ['HR_Attendance', 'Manpower Attendance Register'],
+      ['STR_Stock_Ledger', 'Stores Stock & Inventory Valuation'],
+      ['FIN_Expenses_PettyCash', 'Site Expenses & Petty Cash Statement'],
+      ['LOG_Vehicle_Logbook', 'Vehicle Utilisation Logbook'],
+      ['COMP_Site_Applicability', 'Statutory Compliance Status Register'],
+      ['QC_NCR_CAPA', 'Quality Non-Conformance (NCR) Report']
+    ];
+
+    document.getElementById('mainContent').innerHTML = `
+      <div class="page-header"><h2>Reporting & Download Centre</h2></div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="form-grid" style="align-items:end;">
+          <div class="field"><label>Select Report Register</label>
+            <select id="rptTable" class="select">${reportOptions.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select>
+          </div>
+          <div class="field" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="genExcelBtn" class="btn btn-success">Download Excel (.xls)</button>
+            <button id="genPdfBtn" class="btn btn-primary">Print / Save Corporate PDF</button>
+          </div>
+        </div>
+      </div>
+      <div id="rptPreviewArea"></div>
+    `;
+
+    const fetchReport = async () => {
+      const table = document.getElementById('rptTable').value;
+      const res = await apiCall('report.generate', { table });
+      return res.data;
+    };
+
+    document.getElementById('genExcelBtn').onclick = async () => {
+      try {
+        const d = await fetchReport();
+        const org = d.organisation || {};
+        const html = `<html><head><meta charset="UTF-8"></head><body>
+          <h2>${esc(org.org_name || 'Enterprise ERP')} — ${esc(d.table)}</h2>
+          <p>Ref: ${esc(d.ref_number)} | Generated: ${esc(d.generated_at)} | By: ${esc(d.generated_by)}</p>
+          <table border="1">
+            <thead><tr>${d.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+            <tbody>${d.rows.map(r => `<tr>${d.columns.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table></body></html>`;
+        const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = d.table + '_' + d.ref_number + '.xls';
+        a.click();
+        toast('Excel downloaded');
+      } catch (e) { toast(e.message, true); }
+    };
+
+    document.getElementById('genPdfBtn').onclick = async () => {
+      try {
+        const d = await fetchReport();
+        const org = d.organisation || {};
+        const win = window.open('', '_blank');
+        win.document.write(`<!DOCTYPE html><html><head><title>${esc(d.ref_number)}</title>
+          <style>
+            body{font-family:Segoe UI,Arial,sans-serif;padding:24px;color:#0f172a;font-size:12px;}
+            .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1e3a8a;padding-bottom:12px;margin-bottom:16px;}
+            .hdr img{max-height:54px;max-width:160px;}
+            table{width:100%;border-collapse:collapse;margin-top:12px;}
+            th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-size:11px;}
+            th{background:#f1f5f9;}
+            .sigs{display:flex;justify-content:space-between;margin-top:42px;}
+            .sig-box{width:28%;border-top:1px solid #334155;padding-top:6px;text-align:center;font-weight:600;}
+          </style></head><body>
+          <div class="hdr">
+            <div>${org.logo_url ? `<img src="${org.logo_url}" />` : ''}</div>
+            <div style="text-align:right;">
+              <h2 style="margin:0;color:#1e3a8a;">${esc(org.org_name || 'Enterprise ERP')}</h2>
+              <div>GSTIN: ${esc(org.gstin || '-')} | State: ${esc(org.hq_state || '-')}</div>
+              <div><strong>Ref:</strong> ${esc(d.ref_number)} | <strong>Date:</strong> ${esc(d.generated_at.slice(0,10))}</div>
+            </div>
+          </div>
+          <h3>Corporate Report: ${esc(d.table.replace(/_/g, ' '))}</h3>
+          <p>Project: ${esc(d.context.projectId || 'ALL')} | Site: ${esc(d.context.siteId || 'ALL')} | Prepared By: ${esc(d.generated_by)}</p>
+          <table>
+            <thead><tr>${d.columns.map(c => `<th>${esc(c.replace(/_/g,' '))}</th>`).join('')}</tr></thead>
+            <tbody>${d.rows.length ? d.rows.map(r => `<tr>${d.columns.map(c => `<td>${esc(r[c])}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${d.columns.length}">No records found.</td></tr>`}</tbody>
+          </table>
+          <div class="sigs">
+            <div class="sig-box">Prepared By (${esc(d.generated_by)})</div>
+            <div class="sig-box">Reviewed By (Department / Site Manager)</div>
+            <div class="sig-box">Authorised Signatory</div>
+          </div>
+          <script>window.onload = () => window.print();<\/script>
+        </body></html>`);
+        win.document.close();
+      } catch (e) { toast(e.message, true); }
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+   * 11. NOTIFICATIONS VIEW
+   * -------------------------------------------------------------------------- */
+  async function renderNotifications() {
+    try {
+      const res = await apiCall('notif.list');
+      const items = res.data.items;
+      document.getElementById('mainContent').innerHTML = `
+        <div class="page-header"><h2>Notifications & Alerts</h2></div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Severity</th><th>Module</th><th>Title</th><th>Message</th><th>Action</th></tr></thead>
+              <tbody>
+                ${items.length ? items.map(n => `<tr>
+                  <td>${esc(String(n.sent_at).slice(0,19).replace('T',' '))}</td>
+                  <td>${statusBadge(n.severity)}</td><td>${esc(n.module_code)}</td>
+                  <td><strong>${esc(n.title)}</strong></td><td>${esc(n.message)}</td>
+                  <td>${!n.is_read ? `<button class="btn btn-secondary btn-sm mark-read" data-id="${esc(n.notif_id)}">Mark Read</button>` : 'Read'}</td>
+                </tr>`).join('') : '<tr><td colspan="6">No notifications.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.mark-read').forEach(b => b.onclick = async () => {
+        await apiCall('notif.markRead', { notif_id: b.dataset.id });
+        renderNotifications();
+      });
+    } catch (e) { toast(e.message, true); }
+  }
+
+  /* --------------------------------------------------------------------------
+   * 12. ENTERPRISE ADMINISTRATION VIEWS (WITH SUPER ADMIN LOGO UPLOAD)
+   * -------------------------------------------------------------------------- */
   async function renderOrganisation() {
     try {
       const [orgRes, lkpRes] = await Promise.all([apiCall('org.get'), apiCall('lookup.list')]);
       const org = orgRes.data || {};
       const lookups = lkpRes.data.items || [];
       const isSA = STATE.session.isSuperAdmin;
+      let pendingLogoDataUrl = org.logo_url || '';
 
       document.getElementById('mainContent').innerHTML = `
-        <div class="page-header"><h2>Organisation & Master Lookups</h2></div>
-        <div class="card" style="margin-bottom:20px;">
-          <h3 style="margin-top:0;">Organisation Profile</h3>
+        <div class="page-header"><h2>Organisation, Company Logo & Lookups</h2></div>
+        <div class="card" style="margin-bottom:18px;">
+          <h3 style="margin-top:0;">Company Branding & Logo</h3>
+          <div class="logo-preview-wrap" style="margin-bottom:16px;">
+            <img id="orgLogoPreview" class="logo-preview-img" src="${esc(pendingLogoDataUrl)}" style="${pendingLogoDataUrl ? '' : 'display:none;'}" alt="Company Logo" />
+            <div>
+              ${isSA ? `
+                <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="input" style="max-width:280px;" />
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">PNG/JPG/WebP. Auto-resized for crisp header, login & PDF report display.</div>
+                ${pendingLogoDataUrl ? '<button type="button" id="removeLogoBtn" class="btn btn-secondary btn-sm" style="margin-top:6px;">Remove Logo</button>' : ''}
+              ` : '<span class="badge badge-warn">Super Admin Only</span>'}
+            </div>
+          </div>
+
           <form id="orgForm" class="form-grid">
             <div class="field"><label>Organisation Name</label><input id="orgName" class="input" value="${esc(org.org_name)}" required /></div>
             <div class="field"><label>GSTIN</label><input id="orgGst" class="input" value="${esc(org.gstin)}" /></div>
@@ -647,7 +1880,7 @@
             <div class="field"><label>Contact Email</label><input id="orgEmail" class="input" value="${esc(org.contact_email)}" /></div>
             <div class="field"><label>Address</label><input id="orgAddr" class="input" value="${esc(org.address)}" /></div>
             <div style="grid-column:1/-1;">
-              ${isSA ? '<button type="submit" class="btn btn-primary">Save Organisation Settings</button>' : '<span class="badge badge-warn">Read-Only (Super Admin Only)</span>'}
+              ${isSA ? '<button type="submit" class="btn btn-primary">Save Organisation & Logo</button>' : ''}
             </div>
           </form>
         </div>
@@ -659,16 +1892,41 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>ID</th><th>Type</th><th>Code</th><th>Label</th><th>Status</th></tr></thead>
-              <tbody>
-                ${lookups.map(l => `<tr><td>${esc(l.lookup_id)}</td><td>${esc(l.lookup_type)}</td><td>${esc(l.code)}</td><td>${esc(l.label)}</td><td><span class="badge badge-active">ACTIVE</span></td></tr>`).join('')}
-              </tbody>
+              <thead><tr><th>ID</th><th>Type</th><th>Code</th><th>Label</th></tr></thead>
+              <tbody>${lookups.map(l => `<tr><td>${esc(l.lookup_id)}</td><td>${esc(l.lookup_type)}</td><td>${esc(l.code)}</td><td>${esc(l.label)}</td></tr>`).join('')}</tbody>
             </table>
           </div>
         </div>
       `;
 
       if (isSA) {
+        document.getElementById('logoFileInput').onchange = (ev) => {
+          const file = ev.target.files[0];
+          if (!file) return;
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 240, maxH = 80;
+            const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            pendingLogoDataUrl = canvas.toDataURL('image/png', 0.85);
+            const prev = document.getElementById('orgLogoPreview');
+            prev.src = pendingLogoDataUrl;
+            prev.style.display = 'block';
+            toast('Logo ready — click "Save Organisation & Logo" to apply');
+          };
+          img.src = URL.createObjectURL(file);
+        };
+
+        const rmBtn = document.getElementById('removeLogoBtn');
+        if (rmBtn) rmBtn.onclick = () => {
+          pendingLogoDataUrl = '';
+          document.getElementById('orgLogoPreview').style.display = 'none';
+          toast('Logo cleared — click Save to confirm');
+        };
+
         document.getElementById('orgForm').onsubmit = async (e) => {
           e.preventDefault();
           try {
@@ -680,29 +1938,24 @@
               hq_state: document.getElementById('orgState').value,
               contact_email: document.getElementById('orgEmail').value,
               address: document.getElementById('orgAddr').value,
+              logo_url: pendingLogoDataUrl,
               version: org.version
             });
-            toast('Organisation updated');
+            toast('Organisation & Logo saved');
             await initSession();
           } catch (err) { toast(err.message, true); }
         };
 
         document.getElementById('addLookupBtn').onclick = () => {
           openModal('Add Master Lookup', `
-            <div class="field"><label>Type (e.g. DESIGNATION, UOM, PROJECT_CATEGORY)</label><input id="lkpType" class="input" required /></div>
+            <div class="field"><label>Type</label><input id="lkpType" class="input" required /></div>
             <div class="field"><label>Code</label><input id="lkpCode" class="input" required /></div>
             <div class="field"><label>Label</label><input id="lkpLabel" class="input" required /></div>
           `, `<button id="saveLkpBtn" class="btn btn-primary">Save</button>`);
           document.getElementById('saveLkpBtn').onclick = async () => {
             try {
-              await apiCall('lookup.save', {
-                lookup_type: document.getElementById('lkpType').value,
-                code: document.getElementById('lkpCode').value,
-                label: document.getElementById('lkpLabel').value
-              });
-              closeModal();
-              toast('Lookup added');
-              renderOrganisation();
+              await apiCall('lookup.save', { lookup_type: document.getElementById('lkpType').value, code: document.getElementById('lkpCode').value, label: document.getElementById('lkpLabel').value });
+              closeModal(); toast('Lookup added'); renderOrganisation();
             } catch (err) { toast(err.message, true); }
           };
         };
@@ -713,10 +1966,7 @@
   async function renderProjectsAndSites() {
     try {
       const [prjRes, siteRes] = await Promise.all([apiCall('project.list'), apiCall('site.list')]);
-      const projects = prjRes.data.items;
-      const sites = siteRes.data.items;
-      const isSA = STATE.session.isSuperAdmin;
-
+      const projects = prjRes.data.items, sites = siteRes.data.items, isSA = STATE.session.isSuperAdmin;
       document.getElementById('mainContent').innerHTML = `
         <div class="page-header">
           <h2>Projects & Construction Sites</h2>
@@ -725,173 +1975,81 @@
             ${isSA ? '<button id="newSiteBtn" class="btn btn-secondary btn-sm">+ New Site</button>' : ''}
           </div>
         </div>
-
-        <div class="card" style="margin-bottom:20px;">
+        <div class="card" style="margin-bottom:18px;">
           <h3 style="margin-top:0;">Projects (${projects.length})</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>Code</th><th>Project Name</th><th>State</th><th>Client</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                ${projects.length ? projects.map(p => `
-                  <tr>
-                    <td>${esc(p.project_id)}</td><td>${esc(p.project_code)}</td><td><strong>${esc(p.project_name)}</strong></td>
-                    <td>${esc(p.state)}</td><td>${esc(p.customer_name)}</td>
-                    <td><span class="badge ${p.status === 'ACTIVE' ? 'badge-active' : 'badge-inactive'}">${esc(p.status)}</span></td>
-                    <td>${isSA ? `<button class="btn btn-secondary btn-sm edit-prj" data-id="${esc(p.project_id)}">Edit</button>` : '-'}</td>
-                  </tr>
-                `).join('') : '<tr><td colspan="7">No projects created yet.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Code</th><th>Project Name</th><th>State</th><th>Client</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>${projects.map(p => `<tr><td>${esc(p.project_id)}</td><td>${esc(p.project_code)}</td><td><strong>${esc(p.project_name)}</strong></td><td>${esc(p.state)}</td><td>${esc(p.customer_name)}</td><td>${statusBadge(p.status)}</td><td>${isSA ? `<button class="btn btn-secondary btn-sm edit-prj" data-id="${esc(p.project_id)}">Edit</button>` : '-'}</td></tr>`).join('')}</tbody>
+          </table></div>
         </div>
-
         <div class="card">
           <h3 style="margin-top:0;">Construction Sites (${sites.length})</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>Project</th><th>Code</th><th>Site Name</th><th>State</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                ${sites.length ? sites.map(s => `
-                  <tr>
-                    <td>${esc(s.site_id)}</td><td>${esc(s.project_id)}</td><td>${esc(s.site_code)}</td>
-                    <td><strong>${esc(s.site_name)}</strong></td><td>${esc(s.state)}</td>
-                    <td><span class="badge ${s.status === 'ACTIVE' ? 'badge-active' : 'badge-inactive'}">${esc(s.status)}</span></td>
-                    <td>${isSA ? `<button class="btn btn-secondary btn-sm edit-site" data-id="${esc(s.site_id)}">Edit</button>` : '-'}</td>
-                  </tr>
-                `).join('') : '<tr><td colspan="7">No sites created yet.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+          <div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Project</th><th>Code</th><th>Site Name</th><th>State</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>${sites.map(s => `<tr><td>${esc(s.site_id)}</td><td>${esc(s.project_id)}</td><td>${esc(s.site_code)}</td><td><strong>${esc(s.site_name)}</strong></td><td>${esc(s.state)}</td><td>${statusBadge(s.status)}</td><td>${isSA ? `<button class="btn btn-secondary btn-sm edit-site" data-id="${esc(s.site_id)}">Edit</button>` : '-'}</td></tr>`).join('')}</tbody>
+          </table></div>
+        </div>`;
 
-      const openProjectModal = (p = {}) => {
-        openModal(p.project_id ? 'Edit Project' : 'Create Project', `
-          <div class="form-grid">
-            <div class="field"><label>Project Code</label><input id="pCode" class="input" value="${esc(p.project_code)}" required /></div>
-            <div class="field"><label>Project Name</label><input id="pName" class="input" value="${esc(p.project_name)}" required /></div>
-            <div class="field"><label>State (India)</label><input id="pState" class="input" value="${esc(p.state)}" required /></div>
-            <div class="field"><label>Client / Customer</label><input id="pClient" class="input" value="${esc(p.customer_name)}" /></div>
-            <div class="field"><label>Contract Value (INR)</label><input id="pVal" type="number" class="input" value="${esc(p.contract_value || 0)}" /></div>
-            <div class="field"><label>Status</label>
-              <select id="pStatus" class="select">
-                <option value="ACTIVE" ${p.status !== 'INACTIVE' ? 'selected' : ''}>ACTIVE</option>
-                <option value="INACTIVE" ${p.status === 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
-              </select>
-            </div>
-          </div>
-        `, `<button id="savePrjBtn" class="btn btn-primary">Save Project</button>`);
+      const openPrj = (p = {}) => {
+        openModal(p.project_id ? 'Edit Project' : 'Create Project', `<div class="form-grid">
+          <div class="field"><label>Project Code</label><input id="pCode" class="input" value="${esc(p.project_code)}" /></div>
+          <div class="field"><label>Project Name</label><input id="pName" class="input" value="${esc(p.project_name)}" /></div>
+          <div class="field"><label>State</label><input id="pState" class="input" value="${esc(p.state)}" /></div>
+          <div class="field"><label>Client</label><input id="pClient" class="input" value="${esc(p.customer_name)}" /></div>
+          <div class="field"><label>Contract Value (INR)</label><input id="pVal" type="number" class="input" value="${esc(p.contract_value || 0)}" /></div>
+          <div class="field"><label>Status</label><select id="pStatus" class="select"><option value="ACTIVE" ${p.status !== 'INACTIVE' ? 'selected' : ''}>ACTIVE</option><option value="INACTIVE" ${p.status === 'INACTIVE' ? 'selected' : ''}>INACTIVE</option></select></div>
+        </div>`, `<button id="savePrjBtn" class="btn btn-primary">Save</button>`);
         document.getElementById('savePrjBtn').onclick = async () => {
           try {
-            await apiCall('project.save', {
-              project_id: p.project_id, version: p.version,
-              project_code: document.getElementById('pCode').value,
-              project_name: document.getElementById('pName').value,
-              state: document.getElementById('pState').value,
-              customer_name: document.getElementById('pClient').value,
-              contract_value: document.getElementById('pVal').value,
-              status: document.getElementById('pStatus').value
-            });
+            await apiCall('project.save', { project_id: p.project_id, version: p.version, project_code: document.getElementById('pCode').value, project_name: document.getElementById('pName').value, state: document.getElementById('pState').value, customer_name: document.getElementById('pClient').value, contract_value: Number(document.getElementById('pVal').value) || 0, status: document.getElementById('pStatus').value });
             closeModal(); toast('Project saved'); await initSession(); navigate('projects');
           } catch (err) { toast(err.message, true); }
         };
       };
-
-      const openSiteModal = (s = {}) => {
-        openModal(s.site_id ? 'Edit Site' : 'Create Site', `
-          <div class="form-grid">
-            <div class="field"><label>Project</label>
-              <select id="sPrj" class="select">
-                ${projects.map(p => `<option value="${esc(p.project_id)}" ${p.project_id === s.project_id ? 'selected' : ''}>${esc(p.project_code)} — ${esc(p.project_name)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field"><label>Site Code</label><input id="sCode" class="input" value="${esc(s.site_code)}" required /></div>
-            <div class="field"><label>Site Name</label><input id="sName" class="input" value="${esc(s.site_name)}" required /></div>
-            <div class="field"><label>State</label><input id="sState" class="input" value="${esc(s.state)}" required /></div>
-            <div class="field"><label>Location Address</label><input id="sAddr" class="input" value="${esc(s.location_address)}" /></div>
-            <div class="field"><label>Status</label>
-              <select id="sStatus" class="select">
-                <option value="ACTIVE" ${s.status !== 'INACTIVE' ? 'selected' : ''}>ACTIVE</option>
-                <option value="INACTIVE" ${s.status === 'INACTIVE' ? 'selected' : ''}>INACTIVE</option>
-              </select>
-            </div>
-          </div>
-        `, `<button id="saveSiteBtn" class="btn btn-primary">Save Site</button>`);
+      const openSite = (s = {}) => {
+        openModal(s.site_id ? 'Edit Site' : 'Create Site', `<div class="form-grid">
+          <div class="field"><label>Project</label><select id="sPrj" class="select">${projects.map(p => `<option value="${esc(p.project_id)}" ${p.project_id === s.project_id ? 'selected' : ''}>${esc(p.project_code)} — ${esc(p.project_name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Site Code</label><input id="sCode" class="input" value="${esc(s.site_code)}" /></div>
+          <div class="field"><label>Site Name</label><input id="sName" class="input" value="${esc(s.site_name)}" /></div>
+          <div class="field"><label>State</label><input id="sState" class="input" value="${esc(s.state)}" /></div>
+          <div class="field"><label>Status</label><select id="sStatus" class="select"><option value="ACTIVE" ${s.status !== 'INACTIVE' ? 'selected' : ''}>ACTIVE</option><option value="INACTIVE" ${s.status === 'INACTIVE' ? 'selected' : ''}>INACTIVE</option></select></div>
+        </div>`, `<button id="saveSiteBtn" class="btn btn-primary">Save</button>`);
         document.getElementById('saveSiteBtn').onclick = async () => {
           try {
-            await apiCall('site.save', {
-              site_id: s.site_id, version: s.version,
-              project_id: document.getElementById('sPrj').value,
-              site_code: document.getElementById('sCode').value,
-              site_name: document.getElementById('sName').value,
-              state: document.getElementById('sState').value,
-              location_address: document.getElementById('sAddr').value,
-              status: document.getElementById('sStatus').value
-            });
+            await apiCall('site.save', { site_id: s.site_id, version: s.version, project_id: document.getElementById('sPrj').value, site_code: document.getElementById('sCode').value, site_name: document.getElementById('sName').value, state: document.getElementById('sState').value, status: document.getElementById('sStatus').value });
             closeModal(); toast('Site saved'); await initSession(); navigate('projects');
           } catch (err) { toast(err.message, true); }
         };
       };
-
       if (isSA) {
-        document.getElementById('newPrjBtn').onclick = () => openProjectModal();
-        document.getElementById('newSiteBtn').onclick = () => {
-          if (!projects.length) return toast('Create a project first', true);
-          openSiteModal();
-        };
-        document.querySelectorAll('.edit-prj').forEach(b => b.onclick = () => openProjectModal(projects.find(x => x.project_id === b.dataset.id)));
-        document.querySelectorAll('.edit-site').forEach(b => b.onclick = () => openSiteModal(sites.find(x => x.site_id === b.dataset.id)));
+        document.getElementById('newPrjBtn').onclick = () => openPrj();
+        document.getElementById('newSiteBtn').onclick = () => projects.length ? openSite() : toast('Create a project first', true);
+        document.querySelectorAll('.edit-prj').forEach(b => b.onclick = () => openPrj(projects.find(x => x.project_id === b.dataset.id)));
+        document.querySelectorAll('.edit-site').forEach(b => b.onclick = () => openSite(sites.find(x => x.site_id === b.dataset.id)));
       }
     } catch (e) { toast(e.message, true); }
   }
 
   async function renderDeptsAndRoles() {
     try {
-      const [deptRes, roleRes] = await Promise.all([apiCall('dept.list'), apiCall('role.list')]);
-      const depts = deptRes.data.items;
-      const roles = roleRes.data.items.sort((a,b) => a.hierarchy_level - b.hierarchy_level);
-      const isSA = STATE.session.isSuperAdmin;
-
+      const [dRes, rRes] = await Promise.all([apiCall('dept.list'), apiCall('role.list')]);
+      const depts = dRes.data.items, roles = rRes.data.items.sort((a,b) => a.hierarchy_level - b.hierarchy_level);
       document.getElementById('mainContent').innerHTML = `
-        <div class="page-header">
-          <h2>Departments & 12-Level Organisational Hierarchy</h2>
-          ${isSA ? '<button id="newDeptBtn" class="btn btn-primary btn-sm">+ New Department</button>' : ''}
-        </div>
-        <div class="card" style="margin-bottom:20px;">
-          <h3 style="margin-top:0;">Departments</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>ID</th><th>Code</th><th>Department Name</th><th>Status</th></tr></thead>
-              <tbody>
-                ${depts.map(d => `<tr><td>${esc(d.dept_id)}</td><td>${esc(d.dept_code)}</td><td><strong>${esc(d.dept_name)}</strong></td><td><span class="badge badge-active">${esc(d.status)}</span></td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;">Organisational Role Hierarchy</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Level</th><th>Role ID</th><th>Role Name</th><th>Can Create Subordinates</th><th>Description</th></tr></thead>
-              <tbody>
-                ${roles.map(r => `<tr><td><strong>L${esc(r.hierarchy_level)}</strong></td><td>${esc(r.role_id)}</td><td>${esc(r.role_name)}</td><td>${r.can_create_subordinates ? 'Yes' : 'No'}</td><td>${esc(r.description)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      if (isSA) {
+        <div class="page-header"><h2>Departments & Hierarchy</h2>${STATE.session.isSuperAdmin ? '<button id="newDeptBtn" class="btn btn-primary btn-sm">+ New Department</button>' : ''}</div>
+        <div class="card" style="margin-bottom:18px;"><h3 style="margin-top:0;">Departments</h3><div class="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Code</th><th>Name</th><th>Status</th></tr></thead>
+          <tbody>${depts.map(d => `<tr><td>${esc(d.dept_id)}</td><td>${esc(d.dept_code)}</td><td><strong>${esc(d.dept_name)}</strong></td><td>${statusBadge(d.status)}</td></tr>`).join('')}</tbody>
+        </table></div></div>
+        <div class="card"><h3 style="margin-top:0;">12-Level Organisational Hierarchy</h3><div class="table-wrap"><table>
+          <thead><tr><th>Level</th><th>Role</th><th>Subordinate Creation</th><th>Description</th></tr></thead>
+          <tbody>${roles.map(r => `<tr><td><strong>L${esc(r.hierarchy_level)}</strong></td><td>${esc(r.role_name)}</td><td>${r.can_create_subordinates ? 'Yes' : 'No'}</td><td>${esc(r.description)}</td></tr>`).join('')}</tbody>
+        </table></div></div>`;
+      if (STATE.session.isSuperAdmin) {
         document.getElementById('newDeptBtn').onclick = () => {
-          openModal('Create Department', `
-            <div class="field"><label>Department Code</label><input id="dCode" class="input" placeholder="e.g. HSE, BILLING" required /></div>
-            <div class="field"><label>Department Name</label><input id="dName" class="input" required /></div>
-          `, `<button id="saveDeptBtn" class="btn btn-primary">Save</button>`);
+          openModal('Create Department', `<div class="field"><label>Code</label><input id="dCode" class="input" /></div><div class="field"><label>Name</label><input id="dName" class="input" /></div>`, `<button id="saveDeptBtn" class="btn btn-primary">Save</button>`);
           document.getElementById('saveDeptBtn').onclick = async () => {
-            try {
-              await apiCall('dept.save', { dept_code: document.getElementById('dCode').value, dept_name: document.getElementById('dName').value });
-              closeModal(); toast('Department created'); renderDeptsAndRoles();
-            } catch (err) { toast(err.message, true); }
+            await apiCall('dept.save', { dept_code: document.getElementById('dCode').value, dept_name: document.getElementById('dName').value });
+            closeModal(); toast('Department saved'); renderDeptsAndRoles();
           };
         };
       }
@@ -901,229 +2059,76 @@
   async function renderUsers() {
     try {
       const res = await apiCall('user.list', { page: 1, pageSize: 100 });
-      const users = res.data.items;
-      const s = STATE.session;
-      const canAdd = s.isSuperAdmin || (s.effectiveModules.ADMIN && s.effectiveModules.ADMIN.permissions.add && s.role && s.role.can_create_subordinates);
-
+      const users = res.data.items, s = STATE.session;
+      const canAdd = s.isSuperAdmin || (s.role && s.role.can_create_subordinates);
       document.getElementById('mainContent').innerHTML = `
-        <div class="page-header">
-          <h2>User Management & Lifecycle</h2>
-          ${canAdd ? '<button id="newUserBtn" class="btn btn-primary btn-sm">+ Create User</button>' : ''}
-        </div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Emp ID</th><th>Name & Email</th><th>Role (Level)</th><th>Dept / Project / Site</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead>
-              <tbody>
-                ${users.map(u => `
-                  <tr>
-                    <td>${esc(u.emp_id)}</td>
-                    <td><strong>${esc(u.full_name)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${esc(u.email)}</span></td>
-                    <td>${esc(u.role_id)} (L${esc(u.hierarchy_level)})</td>
-                    <td>${esc(u.dept_id || '-')} / ${esc(u.default_project_id || 'ALL')} / ${esc(u.default_site_id || 'ALL')}</td>
-                    <td><span class="badge ${u.status === 'ACTIVE' ? 'badge-active' : 'badge-inactive'}">${esc(u.status)}</span></td>
-                    <td>${u.last_login_at ? esc(String(u.last_login_at).slice(0,16).replace('T',' ')) : 'Never'}</td>
-                    <td style="white-space:nowrap;">
-                      <button class="btn btn-secondary btn-sm edit-usr" data-id="${esc(u.user_id)}">Edit</button>
-                      <button class="btn btn-secondary btn-sm rst-usr" data-id="${esc(u.user_id)}">Reset Pwd</button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+        <div class="page-header"><h2>User Management</h2>${canAdd ? '<button id="newUserBtn" class="btn btn-primary btn-sm">+ Create User</button>' : ''}</div>
+        <div class="card"><div class="table-wrap"><table>
+          <thead><tr><th>Emp ID</th><th>Name & Email</th><th>Role</th><th>Scope (Dept/Prj/Site)</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>${users.map(u => `<tr>
+            <td>${esc(u.emp_id)}</td><td><strong>${esc(u.full_name)}</strong><br><span style="font-size:11px;color:var(--text-muted);">${esc(u.email)}</span></td>
+            <td>${esc(u.role_id)} (L${esc(u.hierarchy_level)})</td><td>${esc(u.dept_id||'-')} / ${esc(u.default_project_id||'ALL')} / ${esc(u.default_site_id||'ALL')}</td>
+            <td>${statusBadge(u.status)}</td>
+            <td style="white-space:nowrap;"><button class="btn btn-secondary btn-sm edit-usr" data-id="${esc(u.user_id)}">Edit</button> <button class="btn btn-secondary btn-sm rst-usr" data-id="${esc(u.user_id)}">Reset Pwd</button></td>
+          </tr>`).join('')}</tbody>
+        </table></div></div>`;
 
       const openUserModal = (u = {}) => {
         const isEdit = !!u.user_id;
-        const assignableRoles = s.roles.filter(r => s.isSuperAdmin || Number(r.hierarchy_level) > Number(s.user.hierarchy_level));
-        openModal(isEdit ? 'Edit User: ' + u.full_name : 'Create New User (Firebase + ERP)', `
-          <div class="form-grid">
-            <div class="field"><label>Employee ID</label><input id="uEmp" class="input" value="${esc(u.emp_id)}" ${isEdit ? 'disabled' : 'required'} /></div>
-            <div class="field"><label>Full Name</label><input id="uName" class="input" value="${esc(u.full_name)}" required /></div>
-            <div class="field"><label>Corporate Email (Login ID)</label><input id="uEmail" type="email" class="input" value="${esc(u.email)}" ${isEdit ? 'disabled' : 'required'} /></div>
-            <div class="field"><label>Phone</label><input id="uPhone" class="input" value="${esc(u.phone)}" /></div>
-            <div class="field"><label>Role</label>
-              <select id="uRole" class="select">
-                ${assignableRoles.map(r => `<option value="${esc(r.role_id)}" ${r.role_id === u.role_id ? 'selected' : ''}>L${r.hierarchy_level} — ${esc(r.role_name)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field"><label>Department</label>
-              <select id="uDept" class="select">
-                ${s.departments.map(d => `<option value="${esc(d.dept_id)}" ${d.dept_id === u.dept_id ? 'selected' : ''}>${esc(d.dept_name)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field"><label>Assigned Project</label>
-              <select id="uPrj" class="select">
-                <option value="">-- Org-Wide / Unassigned --</option>
-                ${s.projects.map(p => `<option value="${esc(p.project_id)}" ${p.project_id === u.default_project_id ? 'selected' : ''}>${esc(p.project_code)} — ${esc(p.project_name)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field"><label>Assigned Site</label>
-              <select id="uSite" class="select">
-                <option value="">-- All Project Sites --</option>
-                ${s.sites.map(st => `<option value="${esc(st.site_id)}" ${st.site_id === u.default_site_id ? 'selected' : ''}>${esc(st.site_code)} — ${esc(st.site_name)}</option>`).join('')}
-              </select>
-            </div>
-            ${isEdit ? `
-              <div class="field"><label>Account Status</label>
-                <select id="uStatus" class="select">
-                  <option value="ACTIVE" ${u.status === 'ACTIVE' ? 'selected' : ''}>ACTIVE</option>
-                  <option value="SUSPENDED" ${u.status === 'SUSPENDED' ? 'selected' : ''}>SUSPENDED</option>
-                  <option value="DEACTIVATED" ${u.status === 'DEACTIVATED' ? 'selected' : ''}>DEACTIVATED</option>
-                </select>
-              </div>` : ''}
-          </div>
-          ${!isEdit ? '<p style="font-size:12px; color:var(--text-muted); margin-top:8px;">A secure Firebase account will be created and a password-setup link will be emailed to the user automatically. Passwords are never stored in Google Sheets.</p>' : ''}
-        `, `<button id="saveUserBtn" class="btn btn-primary">${isEdit ? 'Update User' : 'Create User'}</button>`);
-
-        document.getElementById('saveUserBtn').onclick = async () => {
+        const assignable = s.roles.filter(r => s.isSuperAdmin || Number(r.hierarchy_level) > Number(s.user.hierarchy_level));
+        openModal(isEdit ? 'Edit User' : 'Create User', `<div class="form-grid">
+          <div class="field"><label>Emp ID</label><input id="uEmp" class="input" value="${esc(u.emp_id)}" ${isEdit ? 'disabled' : ''} /></div>
+          <div class="field"><label>Full Name</label><input id="uName" class="input" value="${esc(u.full_name)}" /></div>
+          <div class="field"><label>Email</label><input id="uEmail" class="input" value="${esc(u.email)}" ${isEdit ? 'disabled' : ''} /></div>
+          <div class="field"><label>Phone</label><input id="uPhone" class="input" value="${esc(u.phone)}" /></div>
+          <div class="field"><label>Role</label><select id="uRole" class="select">${assignable.map(r => `<option value="${esc(r.role_id)}" ${r.role_id === u.role_id ? 'selected' : ''}>L${r.hierarchy_level} — ${esc(r.role_name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Department</label><select id="uDept" class="select">${s.departments.map(d => `<option value="${esc(d.dept_id)}" ${d.dept_id === u.dept_id ? 'selected' : ''}>${esc(d.dept_name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Project</label><select id="uPrj" class="select"><option value="">All / Unassigned</option>${s.projects.map(p => `<option value="${esc(p.project_id)}" ${p.project_id === u.default_project_id ? 'selected' : ''}>${esc(p.project_code)} — ${esc(p.project_name)}</option>`).join('')}</select></div>
+          <div class="field"><label>Site</label><select id="uSite" class="select"><option value="">All Project Sites</option>${s.sites.map(st => `<option value="${esc(st.site_id)}" ${st.site_id === u.default_site_id ? 'selected' : ''}>${esc(st.site_code)} — ${esc(st.site_name)}</option>`).join('')}</select></div>
+          ${isEdit ? `<div class="field"><label>Status</label><select id="uStatus" class="select"><option value="ACTIVE" ${u.status === 'ACTIVE' ? 'selected' : ''}>ACTIVE</option><option value="SUSPENDED" ${u.status === 'SUSPENDED' ? 'selected' : ''}>SUSPENDED</option><option value="DEACTIVATED" ${u.status === 'DEACTIVATED' ? 'selected' : ''}>DEACTIVATED</option></select></div>` : ''}
+        </div>`, `<button id="saveUsrBtn" class="btn btn-primary">${isEdit ? 'Update' : 'Create'}</button>`);
+        document.getElementById('saveUsrBtn').onclick = async () => {
           try {
-            const payload = {
-              user_id: u.user_id, version: u.version,
-              emp_id: document.getElementById('uEmp').value,
-              full_name: document.getElementById('uName').value,
-              email: document.getElementById('uEmail').value,
-              phone: document.getElementById('uPhone').value,
-              role_id: document.getElementById('uRole').value,
-              dept_id: document.getElementById('uDept').value,
-              default_project_id: document.getElementById('uPrj').value,
-              default_site_id: document.getElementById('uSite').value
-            };
-            if (isEdit) payload.status = document.getElementById('uStatus').value;
-            const resp = await apiCall(isEdit ? 'user.update' : 'user.create', payload);
+            const p = { user_id: u.user_id, version: u.version, emp_id: document.getElementById('uEmp').value, full_name: document.getElementById('uName').value, email: document.getElementById('uEmail').value, phone: document.getElementById('uPhone').value, role_id: document.getElementById('uRole').value, dept_id: document.getElementById('uDept').value, default_project_id: document.getElementById('uPrj').value, default_site_id: document.getElementById('uSite').value };
+            if (isEdit) p.status = document.getElementById('uStatus').value;
+            const resp = await apiCall(isEdit ? 'user.update' : 'user.create', p);
             closeModal(); toast(resp.message); renderUsers();
           } catch (err) { toast(err.message, true); }
         };
       };
-
       if (canAdd) document.getElementById('newUserBtn').onclick = () => openUserModal();
       document.querySelectorAll('.edit-usr').forEach(b => b.onclick = () => openUserModal(users.find(x => x.user_id === b.dataset.id)));
-      document.querySelectorAll('.rst-usr').forEach(b => b.onclick = async () => {
-        try {
-          const resp = await apiCall('user.resetPassword', { user_id: b.dataset.id });
-          toast(resp.message);
-        } catch (err) { toast(err.message, true); }
-      });
+      document.querySelectorAll('.rst-usr').forEach(b => b.onclick = async () => { const r = await apiCall('user.resetPassword', { user_id: b.dataset.id }); toast(r.message); });
     } catch (e) { toast(e.message, true); }
   }
 
   async function renderDynamicModules() {
     try {
       const res = await apiCall('module.list');
-      const { modules, rules } = res.data;
-      const s = STATE.session;
-      const isSA = s.isSuperAdmin;
-
+      const { modules, rules } = res.data, isSA = STATE.session.isSuperAdmin;
       document.getElementById('mainContent').innerHTML = `
-        <div class="page-header">
-          <h2>Dynamic Module & Permission Control</h2>
-          ${isSA ? '<button id="addRuleBtn" class="btn btn-primary btn-sm">+ Add Scoped Override Rule</button>' : ''}
-        </div>
-        <div class="card" style="margin-bottom:20px;">
-          <h3 style="margin-top:0;">Global Module Switches</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Code</th><th>Module Name</th><th>Phase</th><th>Global Status</th><th>Action</th></tr></thead>
-              <tbody>
-                ${modules.map(m => {
-                  const on = m.global_enabled === true || m.global_enabled === 'TRUE';
-                  return `<tr>
-                    <td><code>${esc(m.module_code)}</code></td>
-                    <td><strong>${esc(m.module_name)}</strong><br><span style="font-size:11px;color:var(--text-muted);">${esc(m.description)}</span></td>
-                    <td>Phase ${esc(m.phase)}</td>
-                    <td><span class="badge ${on ? 'badge-active' : 'badge-inactive'}">${on ? 'ENABLED' : 'DISABLED'}</span></td>
-                    <td>${isSA && m.module_code !== 'ADMIN' ? `<button class="btn btn-secondary btn-sm tog-mod" data-id="${esc(m.module_id)}" data-on="${on}">${on ? 'Turn OFF' : 'Turn ON'}</button>` : '-'}</td>
-                  </tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-top:0;">Scoped Rules (Project / Site / Dept / User Overrides)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Rule ID</th><th>Scope</th><th>Entity ID</th><th>Module</th><th>Enabled</th><th>V / A / E / D / S / Ap</th></tr></thead>
-              <tbody>
-                ${rules.length ? rules.map(r => `
-                  <tr>
-                    <td>${esc(r.fp_id)}</td>
-                    <td><strong>${esc(r.scope_level)}</strong></td>
-                    <td>${esc(r.scope_entity_id)}</td>
-                    <td>${esc(r.module_id)}</td>
-                    <td><span class="badge ${r.is_enabled ? 'badge-active' : 'badge-inactive'}">${r.is_enabled ? 'ON' : 'OFF'}</span></td>
-                    <td>${[r.can_view,r.can_add,r.can_edit,r.can_delete,r.can_submit,r.can_approve].map(x => x ? '✓' : '✕').join(' ')}</td>
-                  </tr>
-                `).join('') : '<tr><td colspan="6">No scoped overrides configured yet.</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+        <div class="page-header"><h2>Dynamic Module Control</h2>${isSA ? '<button id="addRuleBtn" class="btn btn-primary btn-sm">+ Add Scoped Rule</button>' : ''}</div>
+        <div class="card" style="margin-bottom:18px;"><h3 style="margin-top:0;">Global Switches</h3><div class="table-wrap"><table>
+          <thead><tr><th>Code</th><th>Module</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>${modules.map(m => { const on = m.global_enabled === true || m.global_enabled === 'TRUE'; return `<tr><td><code>${esc(m.module_code)}</code></td><td><strong>${esc(m.module_name)}</strong></td><td>${statusBadge(on ? 'ACTIVE' : 'INACTIVE')}</td><td>${isSA && m.module_code !== 'ADMIN' ? `<button class="btn btn-secondary btn-sm tog-mod" data-id="${esc(m.module_id)}" data-on="${on}">${on ? 'Turn OFF' : 'Turn ON'}</button>` : '-'}</td></tr>`; }).join('')}</tbody>
+        </table></div></div>
+        <div class="card"><h3 style="margin-top:0;">Scoped Overrides</h3><div class="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Scope</th><th>Entity</th><th>Module</th><th>Enabled</th><th>V/A/E/D/S/Ap</th></tr></thead>
+          <tbody>${rules.map(r => `<tr><td>${esc(r.fp_id)}</td><td>${esc(r.scope_level)}</td><td>${esc(r.scope_entity_id)}</td><td>${esc(r.module_id)}</td><td>${statusBadge(r.is_enabled ? 'ACTIVE' : 'INACTIVE')}</td><td>${[r.can_view,r.can_add,r.can_edit,r.can_delete,r.can_submit,r.can_approve].map(x=>x?'✓':'✕').join(' ')}</td></tr>`).join('')}</tbody>
+        </table></div></div>`;
 
       if (isSA) {
-        document.querySelectorAll('.tog-mod').forEach(b => {
-          b.onclick = async () => {
-            try {
-              const nextVal = b.dataset.on !== 'true';
-              await apiCall('module.toggleGlobal', { module_id: b.dataset.id, global_enabled: nextVal });
-              toast('Module updated');
-              await initSession();
-              navigate('modules');
-            } catch (err) { toast(err.message, true); }
-          };
-        });
-
+        document.querySelectorAll('.tog-mod').forEach(b => b.onclick = async () => { await apiCall('module.toggleGlobal', { module_id: b.dataset.id, global_enabled: b.dataset.on !== 'true' }); toast('Updated'); await initSession(); navigate('modules'); });
         document.getElementById('addRuleBtn').onclick = () => {
-          openModal('Add Scoped Module Rule', `
-            <div class="form-grid">
-              <div class="field"><label>Scope Level</label>
-                <select id="rScope" class="select">
-                  <option value="PROJECT">PROJECT</option>
-                  <option value="SITE">SITE</option>
-                  <option value="DEPT">DEPT</option>
-                  <option value="USER">USER</option>
-                </select>
-              </div>
-              <div class="field"><label>Scope Entity ID (e.g. PRJ-0001)</label><input id="rEntity" class="input" required /></div>
-              <div class="field"><label>Module</label>
-                <select id="rMod" class="select">
-                  ${modules.map(m => `<option value="${esc(m.module_id)}">${esc(m.module_code)} — ${esc(m.module_name)}</option>`).join('')}
-                </select>
-              </div>
-              <div class="field"><label>Module Enabled?</label>
-                <select id="rEnabled" class="select"><option value="true">ENABLED (ON)</option><option value="false">DISABLED (OFF)</option></select>
-              </div>
-            </div>
-            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:10px;">
-              <label><input type="checkbox" id="cView" checked /> View</label>
-              <label><input type="checkbox" id="cAdd" checked /> Add</label>
-              <label><input type="checkbox" id="cEdit" /> Edit</label>
-              <label><input type="checkbox" id="cDel" /> Delete</label>
-              <label><input type="checkbox" id="cSub" checked /> Submit</label>
-              <label><input type="checkbox" id="cApp" /> Approve</label>
-            </div>
-          `, `<button id="saveRuleBtn" class="btn btn-primary">Save Rule</button>`);
-
-          document.getElementById('saveRuleBtn').onclick = async () => {
-            try {
-              await apiCall('module.saveScopedRule', {
-                scope_level: document.getElementById('rScope').value,
-                scope_entity_id: document.getElementById('rEntity').value.trim(),
-                module_id: document.getElementById('rMod').value,
-                is_enabled: document.getElementById('rEnabled').value === 'true',
-                can_view: document.getElementById('cView').checked,
-                can_add: document.getElementById('cAdd').checked,
-                can_edit: document.getElementById('cEdit').checked,
-                can_delete: document.getElementById('cDel').checked,
-                can_submit: document.getElementById('cSub').checked,
-                can_approve: document.getElementById('cApp').checked
-              });
-              closeModal(); toast('Scoped rule saved'); await initSession(); navigate('modules');
-            } catch (err) { toast(err.message, true); }
+          openModal('Add Scoped Rule', `<div class="form-grid">
+            <div class="field"><label>Scope</label><select id="rScope" class="select"><option>PROJECT</option><option>SITE</option><option>DEPT</option><option>USER</option></select></div>
+            <div class="field"><label>Entity ID</label><input id="rEntity" class="input" placeholder="e.g. PRJ-0001" /></div>
+            <div class="field"><label>Module</label><select id="rMod" class="select">${modules.map(m => `<option value="${esc(m.module_id)}">${esc(m.module_code)} — ${esc(m.module_name)}</option>`).join('')}</select></div>
+            <div class="field"><label>Enabled</label><select id="rEn" class="select"><option value="true">ON</option><option value="false">OFF</option></select></div>
+          </div>`, `<button id="saveRBtn" class="btn btn-primary">Save</button>`);
+          document.getElementById('saveRBtn').onclick = async () => {
+            await apiCall('module.saveScopedRule', { scope_level: document.getElementById('rScope').value, scope_entity_id: document.getElementById('rEntity').value.trim(), module_id: document.getElementById('rMod').value, is_enabled: document.getElementById('rEn').value === 'true', can_view: true, can_add: true, can_edit: true, can_delete: false, can_submit: true, can_approve: false });
+            closeModal(); toast('Rule saved'); await initSession(); navigate('modules');
           };
         };
       }
@@ -1132,51 +2137,18 @@
 
   async function renderAuditLogs() {
     try {
-      const [actRes, logRes] = await Promise.all([
-        apiCall('audit.activityLogs', { pagination: { page: 1, pageSize: 50 } }),
-        apiCall('audit.loginHistory', { pagination: { page: 1, pageSize: 50 } })
-      ]);
-      const activities = actRes.data.items;
-      const logins = logRes.data.items;
-
+      const [aRes, lRes] = await Promise.all([apiCall('audit.activityLogs', { pagination: { page: 1, pageSize: 50 } }), apiCall('audit.loginHistory', { pagination: { page: 1, pageSize: 50 } })]);
       document.getElementById('mainContent').innerHTML = `
-        <div class="page-header"><h2>System Audit & Login History</h2></div>
-        <div class="card" style="margin-bottom:20px;">
-          <h3 style="margin-top:0;">Activity Audit Trail</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Timestamp</th><th>User ID</th><th>Action</th><th>Record</th><th>Summary</th></tr></thead>
-              <tbody>
-                ${activities.map(a => `<tr><td>${esc(String(a.timestamp).slice(0,19).replace('T',' '))}</td><td>${esc(a.user_id)}</td><td>${esc(a.action_type)}</td><td>${esc(a.record_id)}</td><td>${esc(a.summary)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;">User Login History</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Timestamp</th><th>User ID</th><th>Login ID</th><th>Event</th><th>Client</th></tr></thead>
-              <tbody>
-                ${logins.map(l => `<tr><td>${esc(String(l.timestamp).slice(0,19).replace('T',' '))}</td><td>${esc(l.user_id)}</td><td>${esc(l.login_id)}</td><td><span class="badge badge-active">${esc(l.event_type)}</span></td><td>${esc(l.client_type)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+        <div class="page-header"><h2>Audit & Login Logs</h2></div>
+        <div class="card" style="margin-bottom:18px;"><h3 style="margin-top:0;">Activity Log</h3><div class="table-wrap"><table>
+          <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Record</th><th>Summary</th></tr></thead>
+          <tbody>${aRes.data.items.map(a => `<tr><td>${esc(String(a.timestamp).slice(0,19).replace('T',' '))}</td><td>${esc(a.user_id)}</td><td>${statusBadge(a.action_type)}</td><td>${esc(a.record_id)}</td><td>${esc(a.summary)}</td></tr>`).join('')}</tbody>
+        </table></div></div>
+        <div class="card"><h3 style="margin-top:0;">Login History</h3><div class="table-wrap"><table>
+          <thead><tr><th>Time</th><th>User</th><th>Login ID</th><th>Event</th><th>Client</th></tr></thead>
+          <tbody>${lRes.data.items.map(l => `<tr><td>${esc(String(l.timestamp).slice(0,19).replace('T',' '))}</td><td>${esc(l.user_id)}</td><td>${esc(l.login_id)}</td><td>${statusBadge(l.event_type)}</td><td>${esc(l.client_type)}</td></tr>`).join('')}</tbody>
+        </table></div></div>`;
     } catch (e) { toast(e.message, true); }
-  }
-
-  function renderPhasePlaceholder(modCode) {
-    const mod = STATE.session.effectiveModules[modCode];
-    document.getElementById('mainContent').innerHTML = `
-      <div class="card">
-        <span class="badge badge-warn">Phase ${esc(mod.phase)} Module</span>
-        <h2 style="margin:10px 0 6px;">${esc(mod.module_name)}</h2>
-        <p style="color:var(--text-muted);">${esc(mod.description)}</p>
-        <p>This module is <strong>ENABLED</strong> for your current scope (${esc(STATE.activeContext.projectId || 'ORG-WIDE')}) and will be built in Phase ${esc(mod.phase)} after Phase 1 Foundation testing is approved.</p>
-      </div>
-    `;
   }
 </script>
 </body>
